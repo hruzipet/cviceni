@@ -4,6 +4,8 @@ import { db } from "../db.js";
 
 export const profilesRouter = Router();
 
+const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
+
 profilesRouter.get("/", (_req, res) => {
   const profiles = db.prepare("SELECT * FROM profiles ORDER BY created_at ASC").all();
   res.json(profiles);
@@ -19,7 +21,7 @@ profilesRouter.post("/", (req, res) => {
   db.prepare("INSERT INTO profiles (id, name, color, is_child) VALUES (?, ?, ?, ?)").run(
     id,
     name.trim().slice(0, 40),
-    typeof color === "string" ? color : "#4f8cff",
+    typeof color === "string" && HEX_COLOR.test(color) ? color : "#4f8cff",
     isChild ? 1 : 0,
   );
   res.status(201).json(db.prepare("SELECT * FROM profiles WHERE id = ?").get(id));
