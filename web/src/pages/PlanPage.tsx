@@ -35,7 +35,7 @@ export function PlanPage() {
   for (let i = 0; i < days.length; i += 7) weeks.push(days.slice(i, i + 7));
 
   return (
-    <div className="page wide">
+    <div className="page">
       <h1>{t("plan_title")}</h1>
       {weeks.map((week, wi) => (
         <section key={wi}>
@@ -67,8 +67,9 @@ export function PlanPage() {
                       </span>
                     ))}
                   </span>
-                  <span className="muted small">
-                    {t("day_count", { count: ids.length })} · {t("day_minutes", { minutes: dayMinutes(daySteps(day, exercisesById, profile.level)) })}
+                  <span className="day-card-facts">
+                    <span>{t("day_count", { count: ids.length })}</span>
+                    <span>{t("day_minutes", { minutes: dayMinutes(daySteps(day, exercisesById, profile.level)) })}</span>
                   </span>
                   <span className="meter">
                     <i style={{ width: `${(done / ids.length) * 100}%` }} />

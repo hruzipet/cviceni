@@ -18,6 +18,7 @@ import {
 } from "three";
 import { ANATOMY, MOTIONS, variant, type Motion, type Variant } from "./exercises";
 import { Figure, type BodyAsset } from "./figure";
+import type { Muscle } from "./muscles";
 import { mixPose, type Pose } from "./pose";
 
 const smooth = (x: number) => x * x * x * (x * (6 * x - 15) + 10);
@@ -61,6 +62,8 @@ export class Stage {
   private motion: Motion | null = null;
   private target = new Vector3();
   private points: Vector3[] = [];
+  /** true when the poses are taller than they are wide, so a portrait picture suits them */
+  upright = false;
   /** extra rotation from dragging, degrees */
   orbit = 0;
 
@@ -93,6 +96,11 @@ export class Stage {
     return this.play({ ...motion, frames: [{ pose: ANATOMY, move: 1, hold: 1, effort: 1 }], view: [back ? 180 : 0, 0], prop: null, peak: 0 });
   }
 
+  /** Standing figure with the given muscles lit, for choosing a body part. */
+  setMuscleGroup(primary: Muscle[], back: boolean): boolean {
+    return this.play({ frames: [{ pose: ANATOMY, move: 1, hold: 1, effort: 1 }], view: [back ? 180 : 0, 0], primary, secondary: [], peak: 0 });
+  }
+
   setExercise(id: string, options: Variant = {}): boolean {
     const motion = MOTIONS[id];
     return motion ? this.play(variant(motion, options)) : false;
@@ -122,6 +130,8 @@ export class Stage {
     if (motion.prop === "chair") this.points.push(new Vector3(0, 0, -0.3), new Vector3(0, 0.98, -0.3));
     for (const p of this.points) bounds.expandByPoint(p);
     bounds.getCenter(this.target);
+    const size = bounds.getSize(new Vector3());
+    this.upright = size.y > Math.max(size.x, size.z) * 1.15;
     return true;
   }
 

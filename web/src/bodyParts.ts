@@ -6,7 +6,7 @@ export type BodyPart = "back" | "core" | "shoulders" | "legs" | "arms";
 
 export const BODY_PARTS: BodyPart[] = ["back", "core", "shoulders", "legs", "arms"];
 
-const MUSCLES: Record<BodyPart, Muscle[]> = {
+export const PART_MUSCLES: Record<BodyPart, Muscle[]> = {
   back: ["upperBack", "lowerBack", "traps"],
   core: ["abs", "obliques"],
   shoulders: ["shoulders", "neck"],
@@ -16,5 +16,5 @@ const MUSCLES: Record<BodyPart, Muscle[]> = {
 
 export function bodyParts(exerciseId: string): BodyPart[] {
   const primary = MOTIONS[exerciseId]?.primary ?? [];
-  return BODY_PARTS.filter((part) => MUSCLES[part].some((m) => primary.includes(m)));
+  return BODY_PARTS.filter((part) => PART_MUSCLES[part].some((m) => primary.includes(m)));
 }

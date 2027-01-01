@@ -1,5 +1,6 @@
 /** How long each exercise of a day takes at a given level. */
 import { loopSeconds, MOTIONS, TWO_SIDED, variant } from "./body/exercises";
+import { bodyParts, BODY_PARTS, type BodyPart } from "./bodyParts";
 import type { CycleDay, Exercise, Level } from "./types";
 
 const BREAK_SECONDS = 10;
@@ -41,4 +42,43 @@ export function repsLine(s: Step, t: (key: "viewer_reps" | "viewer_hold" | "side
   if (s.hold) parts.push(t("viewer_hold", { sec: s.hold }));
   if (TWO_SIDED.has(s.exercise.id)) parts.push(t("side_note"));
   return parts.join(" · ");
+}
+
+export interface Wish {
+  parts: BodyPart[];
+  minutes: number;
+  /** leave out everything done lying or kneeling on a mat */
+  noFloor: boolean;
+  /** changes which exercises are picked first */
+  variety: number;
+}
+
+const ORDER = { taichi: 0, strength: 1, desk: 2 };
+const MAX_ROUNDS = 5;
+
+/** Picks exercises for the wished body parts in turn until the time is filled; returns ids, repeated for further rounds. */
+export function buildWorkout(exercises: Exercise[], level: Level, wish: Wish): string[] {
+  const byId = Object.fromEntries(exercises.map((e) => [e.id, e]));
+  const allowed = exercises.filter((e) => !wish.noFloor || !/mat/i.test(MOTIONS[e.id].prop ?? ""));
+  const pools = (wish.parts.length ? wish.parts : BODY_PARTS).map((part) => {
+    const pool = allowed.filter((e) => bodyParts(e.id).includes(part));
+    const shift = pool.length ? (wish.variety * 2) % pool.length : 0;
+    return [...pool.slice(shift), ...pool.slice(0, shift)];
+  });
+  const long = (ids: string[]) => dayMinutes(stepsFor(ids, byId, level)) >= wish.minutes;
+
+  const chosen: string[] = [];
+  const longest = Math.max(0, ...pools.map((pool) => pool.length));
+  for (let i = 0; i < longest && !long(chosen); i++) {
+    for (const pool of pools) {
+      const id = pool[i]?.id;
+      if (id && !chosen.includes(id) && !long(chosen)) chosen.push(id);
+    }
+  }
+  // warm up with tai chi, then strength, then stretches
+  chosen.sort((a, b) => ORDER[byId[a].category] - ORDER[byId[b].category]);
+
+  const plan = [...chosen];
+  for (let i = 0; chosen.length && !long(plan) && i < chosen.length * (MAX_ROUNDS - 1); i++) plan.push(chosen[i % chosen.length]);
+  return plan;
 }

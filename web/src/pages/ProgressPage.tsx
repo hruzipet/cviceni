@@ -1,51 +1,77 @@
 import { useEffect, useState } from "react";
-import { useApp } from "../context";
-import { makeT } from "../i18n";
+import { Link } from "react-router-dom";
 import { api } from "../api";
-import { localDate } from "../date";
-import { dayIds } from "../workout";
+import { ExercisePicture } from "../components/ExercisePicture";
 import { ProfilePicker } from "../components/ProfilePicker";
+import { useApp } from "../context";
+import { localDate } from "../date";
+import { makeT } from "../i18n";
 import type { Locale } from "../types";
 
+const DAYS = 30;
+
+const daysAgo = (n: number) => {
+  const date = new Date();
+  date.setDate(date.getDate() - n);
+  return date;
+};
+
 export function ProgressPage() {
-  const { profile, today, completionsToday, streak } = useApp();
-  const [historyDays, setHistoryDays] = useState<Set<string>>(new Set());
+  const { profile, exercisesById, completionsToday, streak } = useApp();
+  const [counts, setCounts] = useState<Map<string, number>>(new Map());
 
   useEffect(() => {
     if (!profile) return;
-    const from = new Date();
-    from.setDate(from.getDate() - 13);
-    api.getProgress(profile.id, { from: localDate(from) }).then((rows) => {
-      setHistoryDays(new Set(rows.map((r) => r.date)));
+    api.getProgress(profile.id, { from: localDate(daysAgo(DAYS - 1)) }).then((rows) => {
+      const next = new Map<string, number>();
+      for (const row of rows) next.set(row.date, (next.get(row.date) ?? 0) + 1);
+      setCounts(next);
     });
-  }, [profile?.id]);
+  }, [profile?.id, completionsToday]);
 
-  if (!profile || !today) return <ProfilePicker />;
+  if (!profile) return <ProfilePicker />;
   const locale = profile.locale as Locale;
   const t = makeT(locale);
-
-  const mainTotal = dayIds(today).length;
-  const mainDone = dayIds(today).filter((id) => completionsToday.has(id)).length;
-
-  const last14 = Array.from({ length: 14 }, (_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - (13 - i));
-    return localDate(d);
-  });
+  const done = [...completionsToday].filter((id) => exercisesById[id]);
 
   return (
     <div className="page">
       <h1>{t("progress_title")}</h1>
       <p className="streak">{streak > 0 ? t("progress_streak", { days: streak }) : t("progress_streak_zero")}</p>
-      <p className="muted">{t("progress_today", { done: mainDone, total: mainTotal })}</p>
 
-      <div className="history-strip">
-        {last14.map((d) => (
-          <div key={d} className={`history-day ${historyDays.has(d) ? "hit" : ""}`} title={d} />
-        ))}
+      <h2>{t("progress_history")}</h2>
+      <div className="history">
+        {Array.from({ length: DAYS }, (_, i) => {
+          const date = daysAgo(DAYS - 1 - i);
+          const count = counts.get(localDate(date)) ?? 0;
+          return (
+            <div key={i} className={`history-day level-${count === 0 ? 0 : count < 4 ? 1 : count < 8 ? 2 : 3}`}>
+              <span>{date.getDate()}.</span>
+              {count > 0 && <strong>{count}</strong>}
+            </div>
+          );
+        })}
       </div>
 
-      <p className="muted small">{t("weightLoss_note")}</p>
+      <h2>{t("progress_done_today")}</h2>
+      {done.length === 0 ? (
+        <p>
+          <Link to="/">{t("progress_nothing")}</Link>
+        </p>
+      ) : (
+        <ul className="done-list">
+          {done.map((id) => (
+            <li key={id}>
+              <span className="done-picture">
+                <ExercisePicture id={id} />
+              </span>
+              {exercisesById[id].name[locale]}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <p className="muted">{t("weightLoss_note")}</p>
     </div>
   );
 }

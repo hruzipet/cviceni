@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ExerciseCard } from "../components/ExerciseCard";
 import { ExercisePanel } from "../components/ExercisePanel";
+import { ExerciseViewer } from "../components/ExerciseViewer";
 import { ProfilePicker } from "../components/ProfilePicker";
 import { WorkoutPlayer } from "../components/WorkoutPlayer";
 import { useApp } from "../context";
 import { makeT } from "../i18n";
 import type { Locale } from "../types";
+import { useMedia } from "../useMedia";
 import { dayMinutes, daySteps, type Step } from "../workout";
 
 const SECTIONS = [
@@ -20,6 +22,8 @@ export function DayPage() {
   const params = useParams();
   const [openId, setOpenId] = useState<string | null>(null);
   const [workout, setWorkout] = useState<Step[] | null>(null);
+  const wide = useMedia("(min-width: 960px)");
+  const still = useMedia("(prefers-reduced-motion: reduce)");
 
   if (!profile) return <ProfilePicker />;
   const locale = profile.locale as Locale;
@@ -34,40 +38,62 @@ export function DayPage() {
   const ids = [...new Set(steps.map((s) => s.exercise.id))];
   const done = ids.filter((id) => completionsToday.has(id)).length;
   const openEx = openId ? exercisesById[openId] : null;
+  const preview = steps.find((s) => !completionsToday.has(s.exercise.id)) ?? steps[0];
   const link = (i: number) => `/day/${((i + days.length) % days.length) + 1}`;
 
   return (
-    <div className="page wide">
-      <div className="day-nav">
-        <Link to={link(index - 1)}>← {t("day_previous")}</Link>
-        <Link to="/plan">{t("day_plan")}</Link>
-        <Link to={link(index + 1)}>{t("day_next")} →</Link>
-      </div>
-
-      <header className="day-hero">
-        <div>
-          <h1>
-            {t("day_title", { day: index + 1 })}
+    <div className="page">
+      <header className="hero">
+        <div className="hero-text">
+          <div className="day-nav">
+            <Link to={link(index - 1)} aria-label={t("day_previous")}>
+              ‹
+            </Link>
+            <h1>{t("day_title", { day: index + 1 })}</h1>
+            <Link to={link(index + 1)} aria-label={t("day_next")}>
+              ›
+            </Link>
             {isToday && <span className="badge">{t("day_today")}</span>}
-            {day.isRecoveryDay && <span className="badge calm">{t("day_recovery_short")}</span>}
-          </h1>
-          <p className="muted">
-            {t("day_count", { count: ids.length })} · {t("day_minutes", { minutes: dayMinutes(steps) })} · {t(`level_${profile.level}`)}
-          </p>
+            {day.isRecoveryDay && <span className="badge">{t("day_recovery_short")}</span>}
+          </div>
+          <dl className="facts">
+            <div>
+              <dt>{t("day_exercises")}</dt>
+              <dd>{ids.length}</dd>
+            </div>
+            <div>
+              <dt>{t("day_minutes_label")}</dt>
+              <dd>{dayMinutes(steps)}</dd>
+            </div>
+          </dl>
           <div className="meter">
             <i style={{ width: `${ids.length ? (done / ids.length) * 100 : 0}%` }} />
           </div>
-          <p className="muted small">{t("progress_today", { done, total: ids.length })}</p>
+          <p>{t("progress_today", { done, total: ids.length })}</p>
+          <div className="hero-actions">
+            <button className="btn big" onClick={() => setWorkout(steps)}>
+              ▶ {t("day_start")}
+            </button>
+            <Link className="btn ghost" to="/plan">
+              {t("day_plan")}
+            </Link>
+          </div>
         </div>
-        <button className="btn big" onClick={() => setWorkout(steps)}>
-          ▶ {t("day_start")}
-        </button>
+        {/* the viewer shares one canvas, so the preview steps aside while a dialog uses it */}
+        {wide && preview && (
+          <figure className="hero-figure">
+            {!openEx && !workout && (
+              <ExerciseViewer exercise={preview.exercise} playing={!still} hold={preview.hold} failed={t("viewer_failed")} />
+            )}
+            <figcaption>{preview.exercise.name[locale]}</figcaption>
+          </figure>
+        )}
       </header>
 
       {SECTIONS.map(([key, title]) => (
         <section key={key}>
-          <h3>{t(title)}</h3>
-          <div className="poster-grid">
+          <h2>{t(title)}</h2>
+          <div className="card-grid">
             {day[key].map((id) => {
               const ex = exercisesById[id];
               if (!ex) return null;

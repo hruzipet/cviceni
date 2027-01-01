@@ -22,21 +22,30 @@ export function ExerciseCard({
   onOpen: () => void;
 }) {
   return (
-    <button className={`poster-card ${done ? "done" : ""}`} onClick={onOpen}>
-      <span className="poster-thumb">
-        <ExercisePicture id={exercise.id} />
-        {order && <span className="poster-order">{order}</span>}
-        {done && <span className="poster-check">✓</span>}
-      </span>
-      <span className="poster-title">{exercise.name[locale]}</span>
-      <span className="poster-reps">{repsLine(step(exercise, level), t)}</span>
-      <span className="tags">
-        {bodyParts(exercise.id).map((part) => (
-          <span key={part} className={`tag ${part}`}>
-            {t(`part_${part}`)}
+    <article className={`card ${done ? "done" : ""}`}>
+      <button className="card-body" onClick={onOpen}>
+        <span className="card-picture">
+          <ExercisePicture id={exercise.id} kind="card" />
+          {order && <span className="card-order">{order}</span>}
+          {done && <span className="card-check">✓</span>}
+        </span>
+        <span className="card-text">
+          <span className="card-title">{exercise.name[locale]}</span>
+          <span className="card-reps">{repsLine(step(exercise, level), t)}</span>
+          <span className="card-steps">
+            {exercise.cues[locale].map((cue, i) => (
+              <span key={i}>{cue}</span>
+            ))}
           </span>
-        ))}
-      </span>
-    </button>
+          <span className="tags">
+            {bodyParts(exercise.id).map((part) => (
+              <span key={part} className={`tag part-${part}`}>
+                {t(`part_${part}`)}
+              </span>
+            ))}
+          </span>
+        </span>
+      </button>
+    </article>
   );
 }

@@ -2,8 +2,10 @@
 import { useEffect, useState } from "react";
 import { loadBody } from "./figure";
 import { Stage } from "./stage";
+import { PART_MUSCLES, type BodyPart } from "../bodyParts";
 
-export type PictureKind = "exercise" | "front" | "back";
+/** "card" is portrait for standing exercises; "part" pictures take a body part as their id */
+export type PictureKind = "exercise" | "card" | "front" | "back" | "part";
 
 const cache = new Map<string, Promise<string>>();
 let stage: Promise<Stage> | null = null;
@@ -18,10 +20,17 @@ function picture(id: string, kind: PictureKind): Promise<string> {
       const s = await stage;
       // yield so the page stays responsive while many pictures are queued
       await new Promise((done) => setTimeout(done, 0));
-      const found = kind === "exercise" ? s.setExercise(id) : s.setAnatomy(id, kind === "back");
+      const moving = kind === "exercise" || kind === "card";
+      const found =
+        moving
+          ? s.setExercise(id)
+          : kind === "part"
+            ? s.setMuscleGroup(PART_MUSCLES[id as BodyPart], id === "back")
+            : s.setAnatomy(id, kind === "back");
       if (!found) return "";
-      if (kind === "exercise") s.resize(520, 416, 1);
-      else s.resize(260, 460, 1);
+      if (!moving) s.resize(260, 460, 1);
+      else if (kind === "card" && s.upright) s.resize(416, 520, 1);
+      else s.resize(520, 416, 1);
       s.render(s.peakTime());
       return s.renderer.domElement.toDataURL("image/webp", 0.9);
     });

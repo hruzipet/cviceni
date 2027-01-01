@@ -89,7 +89,9 @@ export function WorkoutPlayer({ steps, locale, t, onClose }: { steps: Step[]; lo
   }
 
   const name = current.exercise.name[locale];
-  const ids = [...new Set(steps.map((s) => s.exercise.id))];
+  // both sides of an exercise count as one position
+  const position = (end: number) => steps.slice(0, end).filter((s) => !s.mirrored).length;
+  const upcoming = steps.slice(index + 1).find((s) => !s.mirrored);
   const repsDone = current.reps ? Math.min(current.reps, Math.floor(elapsed / current.loop) + 1) : 0;
 
   return (
@@ -101,7 +103,7 @@ export function WorkoutPlayer({ steps, locale, t, onClose }: { steps: Step[]; lo
           ))}
         </div>
         <div className="player-head">
-          <span className="muted">{t("player_of", { current: ids.indexOf(current.exercise.id) + 1, total: ids.length })}</span>
+          <span className="player-position">{t("player_of", { current: position(index + 1), total: position(steps.length) })}</span>
           <h2>{name}</h2>
           <MusicButton t={t} />
           <button className="btn ghost" onClick={onClose}>
@@ -134,13 +136,31 @@ export function WorkoutPlayer({ steps, locale, t, onClose }: { steps: Step[]; lo
         )}
       </div>
 
-      <div className="player-bottom">
-        <div className="player-status">
-          <div>
-            <strong>{current.reps ? `${resting ? 0 : repsDone} / ${current.reps}` : Math.max(0, Math.ceil(current.seconds - elapsed))}</strong>
-            <span className="muted">{t(current.reps ? "player_reps" : "player_seconds")}</span>
-          </div>
-          <p>{current.exercise.cues[locale].join(" · ")}</p>
+      <div className="player-side">
+        <div className="player-counter">
+          <strong>{current.reps ? `${resting ? 0 : repsDone} / ${current.reps}` : Math.max(0, Math.ceil(current.seconds - elapsed))}</strong>
+          <span>{t(current.reps ? "player_reps" : "player_seconds")}</span>
+        </div>
+        <ol className="player-cues">
+          {current.exercise.cues[locale].map((cue, i) => (
+            <li key={i}>{cue}</li>
+          ))}
+        </ol>
+        {current.exercise.safetyNote && <p className="safety">{current.exercise.safetyNote[locale]}</p>}
+        <div className="player-next">
+          {upcoming ? (
+            <>
+              <span className="player-next-picture">
+                <ExercisePicture id={upcoming.exercise.id} />
+              </span>
+              <span>
+                <small>{t("player_next")}</small>
+                {upcoming.exercise.name[locale]}
+              </span>
+            </>
+          ) : (
+            <span>{t("player_last")}</span>
+          )}
         </div>
         <div className="player-actions">
           <button className="btn ghost" disabled={index === 0} onClick={() => goTo(index - 1, REST_SECONDS)}>

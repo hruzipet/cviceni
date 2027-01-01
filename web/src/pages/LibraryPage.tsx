@@ -34,7 +34,7 @@ export function LibraryPage() {
       : BODY_PARTS.filter((part) => !selected || part === selected).map((part) => ({ key: part, title: t(`part_${part}`), list: inPart(part), part }));
 
   return (
-    <div className="page wide">
+    <div className="page">
       <h1>{t("library_title")}</h1>
 
       <div className="segmented">
@@ -52,7 +52,7 @@ export function LibraryPage() {
           </button>
           {BODY_PARTS.map((part) => (
             <button key={part} className={selected === part ? "active" : ""} onClick={() => setSelected(part)}>
-              <i className={`tag-dot ${part}`} />
+              <i className={`tag-dot part-${part}`} />
               {t(`part_${part}`)} <span className="muted">{inPart(part).length}</span>
             </button>
           ))}
@@ -71,7 +71,7 @@ export function LibraryPage() {
                 </button>
               )}
             </div>
-            <div className="poster-grid">
+            <div className="card-grid">
               {list.map((ex) => (
                 <ExerciseCard
                   key={ex.id}
