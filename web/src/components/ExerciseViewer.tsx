@@ -6,11 +6,28 @@ import type { Exercise } from "../types";
 let shared: Promise<Stage> | null = null;
 const viewerStage = () => (shared ??= loadBody().then((asset) => new Stage(asset)));
 
-export function ExerciseViewer({ exercise, playing, failed }: { exercise: Exercise; playing: boolean; failed: string }) {
+export function ExerciseViewer({
+  exercise,
+  playing,
+  failed,
+  hold,
+  mirrored = false,
+  onTick,
+}: {
+  exercise: Exercise;
+  playing: boolean;
+  failed: string;
+  hold?: number;
+  mirrored?: boolean;
+  /** called every frame with the seconds played so far */
+  onTick?: (seconds: number) => void;
+}) {
   const host = useRef<HTMLDivElement>(null);
   const playingRef = useRef(playing);
   const [error, setError] = useState(false);
   playingRef.current = playing;
+  const tickRef = useRef(onTick);
+  tickRef.current = onTick;
 
   useEffect(() => {
     let frame = 0;
@@ -22,7 +39,7 @@ export function ExerciseViewer({ exercise, playing, failed }: { exercise: Exerci
         const box = host.current;
         if (!alive || !box) return;
         const canvas = stage.renderer.domElement;
-        stage.setExercise(exercise.id);
+        stage.setExercise(exercise.id, { hold, mirrored });
         box.append(canvas);
 
         const fit = () => stage.resize(box.clientWidth, box.clientHeight, Math.min(window.devicePixelRatio, 2));
@@ -52,6 +69,7 @@ export function ExerciseViewer({ exercise, playing, failed }: { exercise: Exerci
           if (playingRef.current) clock += Math.min(0.1, (now - last) / 1000);
           last = now;
           stage.render(clock);
+          tickRef.current?.(clock);
           frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);
@@ -76,7 +94,7 @@ export function ExerciseViewer({ exercise, playing, failed }: { exercise: Exerci
       cancelAnimationFrame(frame);
       cleanup();
     };
-  }, [exercise.id]);
+  }, [exercise.id, hold, mirrored]);
 
   return (
     <div className="viewer-box" ref={host}>

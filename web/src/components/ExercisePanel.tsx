@@ -33,7 +33,7 @@ export function ExercisePanel({
     <div className="panel-overlay" onClick={onClose}>
       <div className="panel" onClick={(e) => e.stopPropagation()}>
         <div className="panel-viewer">
-          <ExerciseViewer exercise={exercise} playing={playing} failed={t("viewer_failed")} />
+          <ExerciseViewer exercise={exercise} playing={playing} hold={exercise.levels[profile.level].holdSec} failed={t("viewer_failed")} />
           <span className="rotate-hint">↔ {t("viewer_rotate")}</span>
           <button className="btn ghost play-toggle" onClick={() => setPlaying((p) => !p)}>
             {playing ? t("viewer_pause") : t("viewer_play")}

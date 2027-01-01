@@ -28,10 +28,12 @@ export interface DayPlan {
   dayOfCycle: number;
   taichi: string[];
   strength: string[];
+  desk: string[];
   isRecoveryDay: boolean;
-  deskAlwaysAvailable: string[];
   cycleLength: number;
 }
+
+export type CycleDay = Omit<DayPlan, "cycleLength">;
 
 export interface Profile {
   id: string;

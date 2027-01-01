@@ -1,4 +1,4 @@
-import { TAICHI_IDS, STRENGTH_IDS } from "./exercises.js";
+import { TAICHI_IDS, STRENGTH_IDS, DESK_IDS } from "./exercises.js";
 import type { DayPlan } from "./types.js";
 
 const CYCLE_LENGTH = 30;
@@ -27,6 +27,7 @@ export function getDayPlan(dayOfCycle: number): DayPlan {
     dayOfCycle: day,
     taichi: rotatingSlice(TAICHI_IDS, day, taichi),
     strength: rotatingSlice(STRENGTH_IDS, day, strength),
+    desk: rotatingSlice(DESK_IDS, day * 3, 3),
     isRecoveryDay,
   };
 }

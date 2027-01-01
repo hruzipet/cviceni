@@ -30,5 +30,6 @@ export interface DayPlan {
   dayOfCycle: number; // 0-29
   taichi: string[];
   strength: string[];
+  desk: string[];
   isRecoveryDay: boolean;
 }

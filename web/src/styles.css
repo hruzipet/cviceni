@@ -230,3 +230,78 @@ body {
 
   .plan-days { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
 }
+
+/* --- day collections --- */
+.page.wide { max-width: 1120px; }
+.day-nav { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.day-nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 6px 0; }
+.day-nav a:hover { color: var(--text); }
+.day-hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  background: linear-gradient(135deg, #1c2b4a, #173a3a);
+  border-radius: var(--radius); padding: 22px 24px; margin-bottom: 20px;
+}
+.day-hero h1 { margin: 0 0 4px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.day-hero p { margin: 6px 0; color: #b9c5da; }
+.day-hero .meter { width: 240px; max-width: 100%; }
+.badge { font-size: 0.72rem; font-weight: 700; background: var(--accent); color: white; border-radius: 99px; padding: 3px 10px; }
+.badge.calm { background: var(--accent-2); }
+.btn.big { font-size: 1.15rem; padding: 16px 30px; border-radius: 14px; white-space: nowrap; }
+.btn:disabled { opacity: 0.35; cursor: default; }
+.meter { display: block; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.meter i { display: block; height: 100%; background: #51cf66; }
+.poster-order {
+  position: absolute; top: 6px; left: 6px; width: 24px; height: 24px; border-radius: 50%;
+  background: #1b2436; color: white; font-size: 0.8rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.poster-reps { color: #7fb0ff; font-size: 0.82rem; font-weight: 600; }
+
+.week-title { margin: 26px 0 10px; }
+.week-title .muted { font-weight: 400; font-size: 0.9rem; margin-left: 8px; }
+.day-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; align-items: start; }
+.day-card {
+  display: flex; flex-direction: column; gap: 10px; padding: 12px;
+  background: var(--panel); border: 2px solid transparent; border-radius: 14px;
+  color: var(--text); text-decoration: none;
+}
+.day-card:hover { background: var(--panel-2); }
+.day-card.current { border-color: var(--accent); }
+.day-card.done { border-color: rgba(81, 207, 102, 0.55); }
+.day-card-head { display: flex; align-items: center; gap: 8px; }
+.day-tick { margin-left: auto; color: #51cf66; font-weight: 800; }
+.day-card-pictures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.day-card-pictures > span { aspect-ratio: 5 / 4; border-radius: 8px; overflow: hidden; background: var(--studio); }
+
+/* --- guided workout --- */
+.player { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; flex-direction: column; height: 100dvh; }
+.player-top { padding: 10px 16px 8px; }
+.player-bar { display: flex; gap: 3px; }
+.player-bar i { flex: 1; height: 5px; border-radius: 99px; background: var(--panel-2); }
+.player-bar i.past { background: #51cf66; }
+.player-bar i.now { background: var(--accent); }
+.player-head { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.player-head h2 { flex: 1; margin: 0; font-size: 1.25rem; text-align: center; }
+.player-stage { position: relative; flex: 1; min-height: 0; background: var(--studio); color: #1b2436; }
+.player-rest { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px; }
+.player-rest p { margin: 0; font-size: 1.4rem; font-weight: 700; }
+.player-picture { width: min(420px, 85%); flex: 0 1 300px; min-height: 0; }
+.player-count { font-size: 3rem; font-weight: 800; line-height: 1; }
+.player-bottom { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--panel); }
+.player-status { display: flex; align-items: center; gap: 18px; max-width: 900px; margin: 0 auto 10px; }
+.player-status > div { display: flex; flex-direction: column; align-items: center; min-width: 96px; }
+.player-status strong { font-size: 2.1rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.player-status span { font-size: 0.75rem; }
+.player-status p { margin: 0; font-size: 0.9rem; color: #b9c5da; }
+.player-actions { display: flex; gap: 8px; justify-content: center; }
+.player-finish { margin: auto; text-align: center; padding: 24px; }
+.player-trophy { font-size: 3rem; width: 96px; height: 96px; margin: 0 auto; border-radius: 50%; background: #51cf66; color: #06240e; display: flex; align-items: center; justify-content: center; }
+
+@media (max-width: 640px) {
+  .day-hero { flex-direction: column; align-items: stretch; gap: 14px; padding: 16px; }
+  .day-hero .meter { width: 100%; }
+  .day-grid { grid-template-columns: 1fr; }
+  .player-actions .btn { flex: 1; padding: 13px 4px; font-size: 0.85rem; }
+  .player-head h2 { font-size: 1.05rem; }
+  .player-status p { font-size: 0.75rem; max-height: 6.4em; overflow-y: auto; }
+}

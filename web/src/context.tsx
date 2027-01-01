@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { api } from "./api";
-import type { Completion, DayPlan, Exercise, Profile } from "./types";
+import type { Completion, CycleDay, DayPlan, Exercise, Profile } from "./types";
 
 interface AppState {
   profiles: Profile[];
@@ -15,6 +15,8 @@ interface AppState {
   exercisesById: Record<string, Exercise>;
 
   today: DayPlan | null;
+  days: CycleDay[];
+  markDone: (exerciseId: string) => Promise<void>;
   todayDate: string;
   completionsToday: Set<string>;
   streak: number;
@@ -37,6 +39,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [profileId, setProfileIdState] = useState<string | null>(() => localStorage.getItem(PROFILE_KEY));
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [today, setToday] = useState<DayPlan | null>(null);
+  const [days, setDays] = useState<CycleDay[]>([]);
   const [completions, setCompletions] = useState<Completion[]>([]);
   const [streak, setStreak] = useState(0);
   const todayDate = useMemo(() => new Date().toISOString().slice(0, 10), []);
@@ -48,9 +51,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const loadStaticContent = useCallback(async () => {
-    const [ex, plan] = await Promise.all([api.listExercises(), api.getToday()]);
+    const [ex, plan, cycle] = await Promise.all([api.listExercises(), api.getToday(), api.getCycle()]);
     setExercises(ex);
     setToday(plan);
+    setDays(cycle.days);
   }, []);
 
   const loadProfiles = useCallback(async () => {
@@ -92,6 +96,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [profileId, completions, loadProgress],
   );
 
+  const markDone = useCallback(
+    async (exerciseId: string) => {
+      if (!profileId) return;
+      await api.complete(profileId, exerciseId);
+      await loadProgress();
+    },
+    [profileId, loadProgress],
+  );
+
   const value: AppState = {
     profiles,
     profile,
@@ -114,6 +127,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     exercises,
     exercisesById: useMemo(() => Object.fromEntries(exercises.map((e) => [e.id, e])), [exercises]),
     today,
+    days,
+    markDone,
     todayDate,
     completionsToday: useMemo(() => new Set(completions.map((c) => c.exercise_id)), [completions]),
     streak,

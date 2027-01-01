@@ -366,6 +366,30 @@ const lungeDeep = of(lungeHigh, { pelvis: [0, 0.81, 0.14], up: [0, 1, 0.34], hea
 /** neutral pose of the muscle map */
 export const ANATOMY: Pose = of(stand, arms({ u: [0.36, -1, 0], f: [0.3, -1, 0.06], face: [0, 0, 1] }));
 
+export interface Variant {
+  /** seconds to stay in the working pose (depends on the level) */
+  hold?: number;
+  /** perform on the other side */
+  mirrored?: boolean;
+}
+
+export function variant(motion: Motion, { hold, mirrored }: Variant): Motion {
+  return {
+    ...motion,
+    view: mirrored ? [-motion.view[0], motion.view[1]] : motion.view,
+    frames: motion.frames.map((frame) => ({
+      ...frame,
+      pose: mirrored ? mirror(frame.pose) : frame.pose,
+      hold: hold && frame.hold > 0 && frame.effort === 1 ? hold : frame.hold,
+    })),
+  };
+}
+
+export const loopSeconds = (motion: Motion) => motion.frames.reduce((sum, frame) => sum + frame.move + frame.hold, 0);
+
+/** Exercises whose animation shows one side only, so it is repeated mirrored. */
+export const TWO_SIDED = new Set(["side_plank", "desk_figure_4", "desk_calf_stretch", "desk_ankle_circles", "desk_wrist_stretch"]);
+
 // ----------------------------------------------------------------
 export const MOTIONS: Record<string, Motion> = {
   taichi_hold_heavens: { frames: pair(bellyHands, heavens, 2.4, 1.2), view: [22, 6], primary: ["shoulders", "upperBack"], secondary: ["triceps", "abs", "calves"], peak: 1 },

@@ -72,6 +72,9 @@ export interface Solved {
   position: Map<string, Vector3>;
 }
 
+const restsOnHand = (target?: Target): boolean =>
+  !!target && !Array.isArray(target) && ("mix" in target ? restsOnHand(target.mix[0]) || restsOnHand(target.mix[1]) : target.bone.startsWith("hand"));
+
 export class Skeleton {
   private bind = new Map<string, BoneInfo>();
   constructor(readonly bones: BoneInfo[]) {
@@ -162,6 +165,8 @@ export class Skeleton {
       const pole = limb.pole ? v(limb.pole) : bend.lengthSq() > 0.02 ? bend.normalize() : fallback;
       return { upper, lower, pole };
     };
+    // a hand that holds the other one is solved second
+    const armOrder = restsOnHand(pose.armL.to) ? (["r", "l"] as const) : (["l", "r"] as const);
 
     // legs first: hands may rest on thighs or shins
     for (const side of ["l", "r"] as const) {
@@ -197,7 +202,7 @@ export class Skeleton {
         rotation.set(ball, aim(toe0, instep0, v(leg.toes), v([0, 1, 0])));
       }
     }
-    for (const side of ["l", "r"] as const) {
+    for (const side of armOrder) {
       const sign = side === "l" ? 1 : -1;
       const arm = side === "l" ? pose.armL : pose.armR;
       const clavicle = `clavicle_${side}`;

@@ -1,4 +1,4 @@
-import type { Completion, DayPlan, Exercise, Profile } from "./types";
+import type { Completion, CycleDay, DayPlan, Exercise, Profile } from "./types";
 
 async function json<T>(res: Response): Promise<T> {
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
@@ -24,7 +24,7 @@ export const api = {
   listExercises: () => fetch("/api/exercises").then((r) => json<Exercise[]>(r)),
   getExercise: (id: string) => fetch(`/api/exercises/${id}`).then((r) => json<Exercise>(r)),
   getToday: (date?: string) => fetch(`/api/plan/today${date ? `?date=${date}` : ""}`).then((r) => json<DayPlan>(r)),
-  getCycle: () => fetch("/api/plan/cycle").then((r) => json<{ days: Omit<DayPlan, "deskAlwaysAvailable" | "cycleLength">[]; deskAlwaysAvailable: string[] }>(r)),
+  getCycle: () => fetch("/api/plan/cycle").then((r) => json<{ days: CycleDay[] }>(r)),
 
   getProgress: (profileId: string, params: { date?: string; from?: string } = {}) => {
     const qs = new URLSearchParams(params as Record<string, string>).toString();

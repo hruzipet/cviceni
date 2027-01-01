@@ -16,7 +16,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
-import { ANATOMY, MOTIONS, type Motion } from "./exercises";
+import { ANATOMY, MOTIONS, variant, type Motion, type Variant } from "./exercises";
 import { Figure, type BodyAsset } from "./figure";
 import { mixPose, type Pose } from "./pose";
 
@@ -93,9 +93,9 @@ export class Stage {
     return this.play({ ...motion, frames: [{ pose: ANATOMY, move: 1, hold: 1, effort: 1 }], view: [back ? 180 : 0, 0], prop: null, peak: 0 });
   }
 
-  setExercise(id: string): boolean {
+  setExercise(id: string, options: Variant = {}): boolean {
     const motion = MOTIONS[id];
-    return motion ? this.play(motion) : false;
+    return motion ? this.play(variant(motion, options)) : false;
   }
 
   private play(motion: Motion): boolean {
