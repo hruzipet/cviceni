@@ -305,3 +305,53 @@ body {
   .player-head h2 { font-size: 1.05rem; }
   .player-status p { font-size: 0.75rem; max-height: 6.4em; overflow-y: auto; }
 }
+
+/* --- body parts --- */
+.segmented { display: inline-flex; background: var(--panel); border-radius: 12px; padding: 4px; margin: 10px 0; }
+.segmented button { background: none; border: none; color: var(--muted); font-weight: 600; padding: 9px 16px; border-radius: 9px; cursor: pointer; }
+.segmented button.active { background: var(--accent); color: white; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.chips button {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+  background: var(--panel); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 99px; padding: 9px 15px;
+}
+.chips button.active { border-color: var(--accent); background: rgba(79, 140, 255, 0.18); }
+.section-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.section-head h3 { margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
+.tag { font-size: 0.68rem; font-weight: 700; border-radius: 99px; padding: 2px 8px; color: var(--part); background: color-mix(in srgb, var(--part) 16%, transparent); }
+.tag-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--part); }
+.back { --part: #ffa94d; }
+.core { --part: #ff8787; }
+.shoulders { --part: #74c0fc; }
+.legs { --part: #69db7c; }
+.arms { --part: #da77f2; }
+
+/* --- music --- */
+.music { position: relative; color: var(--text); }
+.music-toggle {
+  width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+  background: var(--panel-2); color: var(--muted); border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.music-toggle.on { background: var(--accent-2); color: white; }
+.music-backdrop { position: fixed; inset: 0; z-index: 69; }
+.music-menu {
+  position: absolute; right: 0; top: 44px; z-index: 70; width: 220px; padding: 12px;
+  display: flex; flex-direction: column; gap: 4px; text-align: left;
+  background: var(--panel-2); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+.music-menu strong { margin-bottom: 4px; }
+.music-menu button { text-align: left; background: none; border: none; color: var(--text); padding: 10px; border-radius: 8px; cursor: pointer; }
+.music-menu button.active { background: var(--accent); }
+.music-menu label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; color: var(--muted); padding: 8px 4px 0; }
+
+@media (max-width: 640px) {
+  .segmented { display: flex; }
+  .segmented button { flex: 1; }
+  .section-head .btn { width: 100%; }
+  .brand { font-size: 1.05rem; }
+  .nav-profile { gap: 7px; }
+  .nav-profile select { max-width: 118px; }
+  /* keep the menu on screen wherever the button sits */
+  .music-menu { position: fixed; right: 12px; top: 62px; }
+}

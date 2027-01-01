@@ -72,6 +72,23 @@ export const en = {
   player_quit: "Quit",
   player_finished: "Workout complete!",
   player_summary: "You finished {count} exercises.",
+  part_back: "Back",
+  part_core: "Abs and core",
+  part_shoulders: "Shoulders and neck",
+  part_legs: "Legs and glutes",
+  part_arms: "Arms and chest",
+  library_by_body: "By body part",
+  library_by_type: "By exercise type",
+  library_all: "All",
+  library_train: "Train this part · {minutes} min",
+  pickProfile_confirm: "Remove {name} and all their history?",
+  music_title: "Background music",
+  music_off: "Off",
+  music_pads: "Calm tones",
+  music_bamboo: "Tai chi chimes",
+  music_rain: "Rain",
+  music_sea: "Sea waves",
+  music_volume: "Volume",
   plan_title: "30-day repeating plan",
   plan_week: "Week {n}",
   plan_recovery: "Recovery",
@@ -84,7 +101,7 @@ export const en = {
   progress_today: "Completed today: {done}/{total}",
 
   weightLoss_note:
-    "Calorie figures are rough MET-based estimates to give a sense of effort, not a diet target. This app is not medical advice — stop any exercise that causes pain.",
+    "This app is not medical advice — stop any exercise that causes pain.",
 };
 
 export type Dict = typeof en;

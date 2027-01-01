@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useApp } from "../context";
 import { makeT } from "../i18n";
 import { api } from "../api";
+import { localDate } from "../date";
+import { dayIds } from "../workout";
 import { ProfilePicker } from "../components/ProfilePicker";
 import type { Locale } from "../types";
 
@@ -13,7 +15,7 @@ export function ProgressPage() {
     if (!profile) return;
     const from = new Date();
     from.setDate(from.getDate() - 13);
-    api.getProgress(profile.id, { from: from.toISOString().slice(0, 10) }).then((rows) => {
+    api.getProgress(profile.id, { from: localDate(from) }).then((rows) => {
       setHistoryDays(new Set(rows.map((r) => r.date)));
     });
   }, [profile?.id]);
@@ -22,13 +24,13 @@ export function ProgressPage() {
   const locale = profile.locale as Locale;
   const t = makeT(locale);
 
-  const mainTotal = today.taichi.length + today.strength.length;
-  const mainDone = [...today.taichi, ...today.strength].filter((id) => completionsToday.has(id)).length;
+  const mainTotal = dayIds(today).length;
+  const mainDone = dayIds(today).filter((id) => completionsToday.has(id)).length;
 
   const last14 = Array.from({ length: 14 }, (_, i) => {
     const d = new Date();
     d.setDate(d.getDate() - (13 - i));
-    return d.toISOString().slice(0, 10);
+    return localDate(d);
   });
 
   return (

@@ -5,6 +5,7 @@ import type { Locale } from "../types";
 import type { Step } from "../workout";
 import { ExercisePicture } from "./ExercisePicture";
 import { ExerciseViewer } from "./ExerciseViewer";
+import { MusicButton } from "./MusicButton";
 
 const REST_SECONDS = 10;
 
@@ -102,6 +103,7 @@ export function WorkoutPlayer({ steps, locale, t, onClose }: { steps: Step[]; lo
         <div className="player-head">
           <span className="muted">{t("player_of", { current: ids.indexOf(current.exercise.id) + 1, total: ids.length })}</span>
           <h2>{name}</h2>
+          <MusicButton t={t} />
           <button className="btn ghost" onClick={onClose}>
             {t("player_quit")}
           </button>

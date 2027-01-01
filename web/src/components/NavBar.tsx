@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useApp } from "../context";
 import { makeT } from "../i18n";
 import { ProfilePicker } from "./ProfilePicker";
+import { MusicButton } from "./MusicButton";
 import type { Level, Locale } from "../types";
 
 export function NavBar() {
@@ -23,6 +24,7 @@ export function NavBar() {
         <NavLink to="/progress">{t("nav_progress")}</NavLink>
       </nav>
       <div className="nav-profile">
+        <MusicButton t={t} />
         {profile && (
           <>
             <select value={profile.level} onChange={(e) => updateProfile({ level: e.target.value as Level })}>

@@ -23,8 +23,10 @@ export function step(exercise: Exercise, level: Level, mirrored = false): Step {
 
 export const dayIds = (day: CycleDay) => [...day.taichi, ...day.strength, ...day.desk];
 
-export function daySteps(day: CycleDay, byId: Record<string, Exercise>, level: Level): Step[] {
-  return dayIds(day).flatMap((id) => {
+export const daySteps = (day: CycleDay, byId: Record<string, Exercise>, level: Level) => stepsFor(dayIds(day), byId, level);
+
+export function stepsFor(ids: string[], byId: Record<string, Exercise>, level: Level): Step[] {
+  return ids.flatMap((id) => {
     const exercise = byId[id];
     if (!exercise) return [];
     return TWO_SIDED.has(id) ? [step(exercise, level), step(exercise, level, true)] : [step(exercise, level)];

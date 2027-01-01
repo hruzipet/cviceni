@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { ExerciseCard } from "../components/ExerciseCard";
 import { ExercisePanel } from "../components/ExercisePanel";
-import { ExercisePicture } from "../components/ExercisePicture";
 import { ProfilePicker } from "../components/ProfilePicker";
 import { WorkoutPlayer } from "../components/WorkoutPlayer";
 import { useApp } from "../context";
 import { makeT } from "../i18n";
 import type { Locale } from "../types";
-import { dayMinutes, daySteps, repsLine, step, type Step } from "../workout";
+import { dayMinutes, daySteps, type Step } from "../workout";
 
 const SECTIONS = [
   ["taichi", "today_taichi"],
@@ -72,15 +72,16 @@ export function DayPage() {
               const ex = exercisesById[id];
               if (!ex) return null;
               return (
-                <button key={id} className={`poster-card ${completionsToday.has(id) ? "done" : ""}`} onClick={() => setOpenId(id)}>
-                  <span className="poster-thumb">
-                    <ExercisePicture id={id} />
-                    <span className="poster-order">{ids.indexOf(id) + 1}</span>
-                    {completionsToday.has(id) && <span className="poster-check">✓</span>}
-                  </span>
-                  <span className="poster-title">{ex.name[locale]}</span>
-                  <span className="poster-reps">{repsLine(step(ex, profile.level), t)}</span>
-                </button>
+                <ExerciseCard
+                  key={id}
+                  exercise={ex}
+                  level={profile.level}
+                  locale={locale}
+                  t={t}
+                  done={completionsToday.has(id)}
+                  order={ids.indexOf(id) + 1}
+                  onOpen={() => setOpenId(id)}
+                />
               );
             })}
           </div>

@@ -1,49 +1,92 @@
 import { useState } from "react";
-import { useApp } from "../context";
-import { makeT } from "../i18n";
+import { BODY_PARTS, bodyParts, type BodyPart } from "../bodyParts";
+import { ExerciseCard } from "../components/ExerciseCard";
 import { ExercisePanel } from "../components/ExercisePanel";
 import { ProfilePicker } from "../components/ProfilePicker";
-import { ExercisePicture } from "../components/ExercisePicture";
-import type { Category, Locale } from "../types";
+import { WorkoutPlayer } from "../components/WorkoutPlayer";
+import { useApp } from "../context";
+import { makeT } from "../i18n";
+import type { Category, Exercise, Locale } from "../types";
+import { dayMinutes, stepsFor, type Step } from "../workout";
 
-const CATEGORY_KEY: Record<Category, "today_taichi" | "today_strength" | "today_desk"> = {
-  taichi: "today_taichi",
-  strength: "today_strength",
-  desk: "today_desk",
-};
+const CATEGORIES: [Category, "today_taichi" | "today_strength" | "today_desk"][] = [
+  ["taichi", "today_taichi"],
+  ["strength", "today_strength"],
+  ["desk", "today_desk"],
+];
 
 export function LibraryPage() {
   const { profile, exercises, completionsToday, toggleDone } = useApp();
+  const [grouping, setGrouping] = useState<"body" | "type">("body");
+  const [selected, setSelected] = useState<BodyPart | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
+  const [workout, setWorkout] = useState<Step[] | null>(null);
 
   if (!profile) return <ProfilePicker />;
   const locale = profile.locale as Locale;
   const t = makeT(locale);
   const openEx = exercises.find((e) => e.id === openId) ?? null;
 
-  const byCategory: Record<Category, typeof exercises> = { taichi: [], strength: [], desk: [] };
-  for (const ex of exercises) byCategory[ex.category].push(ex);
+  const inPart = (part: BodyPart) => exercises.filter((e) => bodyParts(e.id).includes(part));
+  const sections: { key: string; title: string; list: Exercise[]; part?: BodyPart }[] =
+    grouping === "type"
+      ? CATEGORIES.map(([category, title]) => ({ key: category, title: t(title), list: exercises.filter((e) => e.category === category) }))
+      : BODY_PARTS.filter((part) => !selected || part === selected).map((part) => ({ key: part, title: t(`part_${part}`), list: inPart(part), part }));
 
   return (
-    <div className="page">
+    <div className="page wide">
       <h1>{t("library_title")}</h1>
-      {(Object.keys(byCategory) as Category[]).map((cat) => (
-        <div key={cat}>
-          <h3>{t(CATEGORY_KEY[cat])}</h3>
-          <div className="poster-grid">
-            {byCategory[cat].map((ex) => (
-              <button key={ex.id} className={`poster-card ${completionsToday.has(ex.id) ? "done" : ""}`} onClick={() => setOpenId(ex.id)}>
-                <span className="poster-thumb">
-                  <ExercisePicture id={ex.id} />
-                  {completionsToday.has(ex.id) && <span className="poster-check">✓</span>}
-                </span>
-                <span className="poster-title">{ex.name[locale]}</span>
-                <span className="poster-caption">{ex.muscles[locale]}</span>
-              </button>
-            ))}
-          </div>
+
+      <div className="segmented">
+        {(["body", "type"] as const).map((g) => (
+          <button key={g} className={grouping === g ? "active" : ""} onClick={() => setGrouping(g)}>
+            {t(g === "body" ? "library_by_body" : "library_by_type")}
+          </button>
+        ))}
+      </div>
+
+      {grouping === "body" && (
+        <div className="chips">
+          <button className={!selected ? "active" : ""} onClick={() => setSelected(null)}>
+            {t("library_all")}
+          </button>
+          {BODY_PARTS.map((part) => (
+            <button key={part} className={selected === part ? "active" : ""} onClick={() => setSelected(part)}>
+              <i className={`tag-dot ${part}`} />
+              {t(`part_${part}`)} <span className="muted">{inPart(part).length}</span>
+            </button>
+          ))}
         </div>
-      ))}
+      )}
+
+      {sections.map(({ key, title, list, part }) => {
+        const steps = part ? stepsFor(list.map((e) => e.id), Object.fromEntries(list.map((e) => [e.id, e])), profile.level) : [];
+        return (
+          <section key={key}>
+            <div className="section-head">
+              <h3>{title}</h3>
+              {part && steps.length > 0 && (
+                <button className="btn" onClick={() => setWorkout(steps)}>
+                  ▶ {t("library_train", { minutes: dayMinutes(steps) })}
+                </button>
+              )}
+            </div>
+            <div className="poster-grid">
+              {list.map((ex) => (
+                <ExerciseCard
+                  key={ex.id}
+                  exercise={ex}
+                  level={profile.level}
+                  locale={locale}
+                  t={t}
+                  done={completionsToday.has(ex.id)}
+                  onOpen={() => setOpenId(ex.id)}
+                />
+              ))}
+            </div>
+          </section>
+        );
+      })}
 
       {openEx && (
         <ExercisePanel
@@ -54,6 +97,7 @@ export function LibraryPage() {
           onClose={() => setOpenId(null)}
         />
       )}
+      {workout && <WorkoutPlayer steps={workout} locale={locale} t={t} onClose={() => setWorkout(null)} />}
     </div>
   );
 }

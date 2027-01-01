@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { api } from "./api";
+import { localDate } from "./date";
 import type { Completion, CycleDay, DayPlan, Exercise, Profile } from "./types";
 
 interface AppState {
@@ -42,7 +43,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [days, setDays] = useState<CycleDay[]>([]);
   const [completions, setCompletions] = useState<Completion[]>([]);
   const [streak, setStreak] = useState(0);
-  const todayDate = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const todayDate = useMemo(() => localDate(), []);
 
   const setProfileId = useCallback((id: string | null) => {
     setProfileIdState(id);
@@ -89,8 +90,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     async (exerciseId: string) => {
       if (!profileId) return;
       const isDone = completions.some((c) => c.exercise_id === exerciseId);
-      if (isDone) await api.uncomplete(profileId, exerciseId);
-      else await api.complete(profileId, exerciseId);
+      if (isDone) await api.uncomplete(profileId, exerciseId, todayDate);
+      else await api.complete(profileId, exerciseId, todayDate);
       await loadProgress();
     },
     [profileId, completions, loadProgress],
@@ -99,10 +100,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const markDone = useCallback(
     async (exerciseId: string) => {
       if (!profileId) return;
-      await api.complete(profileId, exerciseId);
+      await api.complete(profileId, exerciseId, todayDate);
       await loadProgress();
     },
-    [profileId, loadProgress],
+    [profileId, todayDate, loadProgress],
   );
 
   const value: AppState = {

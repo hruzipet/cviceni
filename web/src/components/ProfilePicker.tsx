@@ -30,7 +30,7 @@ export function ProfilePicker({ onClose }: { onClose?: () => void }) {
                 {p.name.slice(0, 1).toUpperCase()}
               </button>
               <span>{p.name}</span>
-              <button className="remove-x" title={t("pickProfile_delete")} onClick={() => deleteProfile(p.id)}>
+              <button className="remove-x" title={t("pickProfile_delete")} onClick={() => window.confirm(t("pickProfile_confirm", { name: p.name })) && deleteProfile(p.id)}>
                 ×
               </button>
             </div>

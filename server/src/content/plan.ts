@@ -35,7 +35,7 @@ export function getDayPlan(dayOfCycle: number): DayPlan {
 /** Day-of-cycle for a given calendar date, anchored to a fixed epoch so it's stable across restarts. */
 export function dayOfCycleForDate(date: Date): number {
   const epoch = Date.UTC(2026, 0, 1); // arbitrary stable anchor, before this app existed
-  const days = Math.floor((Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) - epoch) / 86_400_000);
+  const days = Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - epoch) / 86_400_000);
   return ((days % CYCLE_LENGTH) + CYCLE_LENGTH) % CYCLE_LENGTH;
 }
 
