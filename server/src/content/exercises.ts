@@ -11,8 +11,6 @@ const taichi: Exercise[] = [
       cs: ["Postavte se vzpřímeně, chodidla na šířku boků", "Propleťte prsty, otočte dlaně nahoru a tlačte nad hlavu", "Při tahu se jemně zvedněte na špičky, pak klesněte"],
     },
     prop: null,
-    poses: ["standNeutral", "taichiHoldHeavensUp", "standNeutral", "taichiHoldHeavensDown"],
-    loopSeconds: 8,
     levels: { beginner: { reps: 4 }, intermediate: { reps: 6 }, advanced: { reps: 8 } },
   },
   {
@@ -25,8 +23,6 @@ const taichi: Exercise[] = [
       cs: ["Širší postoj, kolena mírně pokrčená", "Imitujte natažení tětivy luku na jednu stranu, pohled sleduje ruku", "Plynule vyměňte strany"],
     },
     prop: null,
-    poses: ["standNeutral", "taichiArcherDrawRight", "standNeutral", "taichiArcherDrawLeft"],
-    loopSeconds: 10,
     levels: { beginner: { reps: 4 }, intermediate: { reps: 6 }, advanced: { reps: 8 } },
   },
   {
@@ -39,8 +35,6 @@ const taichi: Exercise[] = [
       cs: ["Jedna dlaň tlačí nahoru, druhá dolů", "Vnímejte jemné protažení po celé straně trupu", "Střídejte strany s pomalým dechem"],
     },
     prop: null,
-    poses: ["standNeutral", "taichiSingleArmUpRight", "standNeutral", "taichiSingleArmUpLeft"],
-    loopSeconds: 8,
     levels: { beginner: { reps: 4 }, intermediate: { reps: 6 }, advanced: { reps: 8 } },
   },
   {
@@ -53,8 +47,6 @@ const taichi: Exercise[] = [
       cs: ["Boky nechte stále vpřed", "Pomalu otočte hlavu a hrudník, podívejte se dozadu", "Vraťte se doprostřed a opakujte na druhou stranu"],
     },
     prop: null,
-    poses: ["standNeutral", "taichiLookBackRight", "standNeutral", "taichiLookBackLeft"],
-    loopSeconds: 8,
     levels: { beginner: { reps: 4 }, intermediate: { reps: 6 }, advanced: { reps: 8 } },
   },
   {
@@ -67,8 +59,6 @@ const taichi: Exercise[] = [
       cs: ["Široký nižší postoj, ruce opřené o stehna", "Jemně se nakláníte a houpete ze strany na stranu", "Pohyb veďte pomalu a kontrolovaně, nikdy silou"],
     },
     prop: null,
-    poses: ["standNeutral", "taichiSwayTailRight", "standNeutral", "taichiSwayTailLeft"],
-    loopSeconds: 10,
     levels: { beginner: { reps: 3 }, intermediate: { reps: 5 }, advanced: { reps: 7 } },
   },
   {
@@ -81,8 +71,6 @@ const taichi: Exercise[] = [
       cs: ["Zapadněte do nízkého jezdeckého postoje", "S nasazením vystřelte jednu pěst vpřed, pak druhou", "Váhu mějte stabilně uprostřed"],
     },
     prop: null,
-    poses: ["taichiClenchFistsLow", "taichiClenchFistsPunchRight", "taichiClenchFistsLow"],
-    loopSeconds: 8,
     levels: { beginner: { reps: 4 }, intermediate: { reps: 6 }, advanced: { reps: 10 } },
   },
   {
@@ -95,8 +83,6 @@ const taichi: Exercise[] = [
       cs: ["Stůjte uvolněně, paže volně podél těla", "Zvedněte se na špičky, pak jemně klesněte na paty", "Nechte drobný poskok uvolnit napětí"],
     },
     prop: null,
-    poses: ["taichiHeelsDown", "taichiHeelsUp"],
-    loopSeconds: 4,
     levels: { beginner: { reps: 8 }, intermediate: { reps: 12 }, advanced: { reps: 16 } },
   },
   {
@@ -110,8 +96,6 @@ const taichi: Exercise[] = [
     },
     safetyNote: { en: "Keep the motion slow; stop before any strain in the lower back.", cs: "Pohyb veďte pomalu, zastavte se dřív, než ucítíte tah v dolních zádech." },
     prop: null,
-    poses: ["seatedForwardFoldUp", "seatedForwardFoldDown"],
-    loopSeconds: 8,
     levels: { beginner: { reps: 4 }, intermediate: { reps: 6 }, advanced: { reps: 8 } },
   },
 ];
@@ -124,8 +108,6 @@ const strength: Exercise[] = [
     muscles: { en: "Spine mobility, core", cs: "Pohyblivost páteře, střed těla" },
     cues: { en: ["Hands and knees on the mat", "Arch your back up (cat), then let it sag down (cow)", "Move with your breath, not fast"], cs: ["Opora na rukou a kolenou na podložce", "Prohněte záda nahoru (kočka), pak nechte klesnout dolů (kráva)", "Pohybujte se s dechem, ne rychle"] },
     prop: "mat",
-    poses: ["catArch", "cowSag"],
-    loopSeconds: 6,
     levels: { beginner: { reps: 6 }, intermediate: { reps: 10 }, advanced: { reps: 14 } },
   },
   {
@@ -136,8 +118,6 @@ const strength: Exercise[] = [
     cues: { en: ["Hands and knees, spine neutral", "Extend opposite arm and leg, keep hips level", "Hold briefly, return with control, switch sides"], cs: ["Opora na rukou a kolenou, páteř neutrálně", "Natáhněte protilehlou ruku a nohu, boky nechte vodorovně", "Krátce vydržte, kontrolovaně vraťte, vyměňte strany"] },
     safetyNote: { en: "Avoid arching the lower back; move only as far as your hips stay level.", cs: "Nezaklánějte dolní záda, jděte jen do té míry, kdy boky zůstanou rovně." },
     prop: "mat",
-    poses: ["kneelNeutral", "birdDogRightArmLeftLeg", "kneelNeutral", "birdDogLeftArmRightLeg"],
-    loopSeconds: 8,
     levels: { beginner: { reps: 4, holdSec: 2 }, intermediate: { reps: 6, holdSec: 3 }, advanced: { reps: 8, holdSec: 4 } },
   },
   {
@@ -147,8 +127,6 @@ const strength: Exercise[] = [
     muscles: { en: "Deep core, hip flexors control", cs: "Hluboký střed těla, kontrola kyčelních flexorů" },
     cues: { en: ["Lie on your back, arms up, knees over hips", "Lower opposite arm and leg toward the floor", "Keep your lower back pressed gently into the mat"], cs: ["Lehněte na záda, ruce nahoru, kolena nad boky", "Spouštějte protilehlou ruku a nohu k podlaze", "Dolní záda jemně tiskněte do podložky"] },
     prop: "mat",
-    poses: ["deadBugTabletop", "deadBugExtendRightLeftArm", "deadBugTabletop", "deadBugExtendLeftRightArm"],
-    loopSeconds: 8,
     levels: { beginner: { reps: 6 }, intermediate: { reps: 10 }, advanced: { reps: 14 } },
   },
   {
@@ -158,8 +136,6 @@ const strength: Exercise[] = [
     muscles: { en: "Glutes, hamstrings, lower back support", cs: "Hýžďové svaly, zadní strana stehen, podpora dolních zad" },
     cues: { en: ["Lie on your back, knees bent, feet flat", "Push through your heels and lift your hips up", "Squeeze at the top, then lower with control"], cs: ["Lehněte na záda, kolena pokrčená, chodidla na podložce", "Zatlačte přes paty a zvedněte boky nahoru", "Nahoře sevřete hýždě, pak kontrolovaně spusťte"] },
     prop: "mat",
-    poses: ["glutesBridgeDown", "glutesBridgeUp"],
-    loopSeconds: 4,
     levels: { beginner: { reps: 8 }, intermediate: { reps: 12 }, advanced: { reps: 16 } },
   },
   {
@@ -169,8 +145,6 @@ const strength: Exercise[] = [
     muscles: { en: "Obliques, hip stability", cs: "Boční břišní svaly, stabilita kyčlí" },
     cues: { en: ["Lie on your side, prop up on your forearm", "Lift your hips so your body forms a straight line", "Hold, then switch to the other side"], cs: ["Lehněte na bok, opřete se o předloktí", "Zvedněte boky tak, aby tělo tvořilo rovnou linii", "Vydržte, pak vyměňte stranu"] },
     prop: "mat",
-    poses: ["sidePlankLowRight", "sidePlankHighRight", "sidePlankLowRight", "sidePlankLowLeft", "sidePlankHighLeft", "sidePlankLowLeft"],
-    loopSeconds: 12,
     levels: { beginner: { holdSec: 10 }, intermediate: { holdSec: 20 }, advanced: { holdSec: 30 } },
   },
   {
@@ -181,8 +155,6 @@ const strength: Exercise[] = [
     cues: { en: ["Lie on your back, one knee bent, one leg straight", "Hands under your lower back, lift head and shoulders a few centimeters", "Keep your neck long, no full sit-up"], cs: ["Lehněte na záda, jedno koleno pokrčené, druhá noha natažená", "Ruce pod dolními zády, zvedněte hlavu a ramena pár centimetrů", "Krk nechte dlouhý, nejde o celý sed-leh"] },
     safetyNote: { en: "This is a small lift, not a full sit-up — stop well before any strain.", cs: "Jde jen o malý zdvih, ne celý sed-leh, přestaňte dřív, než ucítíte zatížení." },
     prop: "mat",
-    poses: ["curlUpSetup", "curlUpLift", "curlUpSetup"],
-    loopSeconds: 4,
     levels: { beginner: { reps: 5, holdSec: 3 }, intermediate: { reps: 8, holdSec: 5 }, advanced: { reps: 10, holdSec: 8 } },
   },
   {
@@ -192,8 +164,6 @@ const strength: Exercise[] = [
     muscles: { en: "Whole core, shoulders", cs: "Celý střed těla, ramena" },
     cues: { en: ["Forearms and toes on the mat", "Keep a straight line from head to heels", "Breathe steadily, don't let your hips sag"], cs: ["Předloktí a špičky na podložce", "Udržujte rovnou linii od hlavy k patám", "Dýchejte klidně, boky nenechte klesnout"] },
     prop: "mat",
-    poses: ["plankHold", "plankHold"],
-    loopSeconds: 4,
     levels: { beginner: { holdSec: 15 }, intermediate: { holdSec: 30 }, advanced: { holdSec: 45 } },
   },
   {
@@ -203,8 +173,6 @@ const strength: Exercise[] = [
     muscles: { en: "Lower and upper back extensors", cs: "Vzpřimovače dolních i horních zad" },
     cues: { en: ["Lie face down, arms stretched forward", "Lift chest, arms and legs off the floor together", "Hold briefly, then lower gently"], cs: ["Lehněte na břicho, paže natažené vpřed", "Zvedněte hruď, paže i nohy společně nad podložku", "Krátce vydržte, pak jemně spusťte"] },
     prop: "mat",
-    poses: ["supermanDown", "supermanLift", "supermanDown"],
-    loopSeconds: 6,
     levels: { beginner: { reps: 6, holdSec: 2 }, intermediate: { reps: 10, holdSec: 3 }, advanced: { reps: 14, holdSec: 4 } },
   },
   {
@@ -214,8 +182,6 @@ const strength: Exercise[] = [
     muscles: { en: "Lower back release, hips", cs: "Uvolnění dolních zad, kyčle" },
     cues: { en: ["Kneel and sit back toward your heels", "Reach your arms forward and let your chest sink", "Breathe slowly into your lower back"], cs: ["Klekněte si a sedněte zpět k patám", "Natáhněte paže vpřed a nechte hrudník klesnout", "Dýchejte pomalu do dolních zad"] },
     prop: "mat",
-    poses: ["kneelNeutral", "childsPose"],
-    loopSeconds: 6,
     levels: { beginner: { holdSec: 20 }, intermediate: { holdSec: 30 }, advanced: { holdSec: 45 } },
   },
   {
@@ -225,8 +191,6 @@ const strength: Exercise[] = [
     muscles: { en: "Spine extension, abdominal stretch", cs: "Vzpřímení páteře, protažení břicha" },
     cues: { en: ["Lie face down, hands under shoulders", "Press up gently, lifting your chest", "Keep your hips on the mat, shoulders relaxed"], cs: ["Lehněte na břicho, ruce pod rameny", "Jemně se zatlačte nahoru, zvedněte hrudník", "Boky nechte na podložce, ramena uvolněná"] },
     prop: "mat",
-    poses: ["cobraDown", "cobraUp", "cobraDown"],
-    loopSeconds: 6,
     levels: { beginner: { reps: 4, holdSec: 5 }, intermediate: { reps: 6, holdSec: 8 }, advanced: { reps: 8, holdSec: 10 } },
   },
   {
@@ -236,8 +200,6 @@ const strength: Exercise[] = [
     muscles: { en: "Lower back release", cs: "Uvolnění dolních zad" },
     cues: { en: ["Lie on your back", "Pull both knees gently toward your chest", "Hold and breathe, then release"], cs: ["Lehněte na záda", "Jemně přitáhněte obě kolena k hrudníku", "Vydržte a dýchejte, pak uvolněte"] },
     prop: "mat",
-    poses: ["kneeToChestDown", "kneeToChestBothUp"],
-    loopSeconds: 6,
     levels: { beginner: { reps: 4, holdSec: 10 }, intermediate: { reps: 6, holdSec: 15 }, advanced: { reps: 8, holdSec: 20 } },
   },
   {
@@ -248,8 +210,6 @@ const strength: Exercise[] = [
     cues: { en: ["Stand tall, hands supporting your lower back", "Lean back gently, looking slightly upward", "Return to upright with control"], cs: ["Postavte se zpříma, ruce opřené o dolní záda", "Jemně se zakloňte, pohled mírně vzhůru", "Kontrolovaně se vraťte do vzpřímené pozice"] },
     safetyNote: { en: "Keep this gentle — a small lean is enough.", cs: "Veďte to jemně, stačí malý záklon." },
     prop: null,
-    poses: ["standBackExtensionNeutral", "standBackExtensionLean", "standBackExtensionNeutral"],
-    loopSeconds: 6,
     levels: { beginner: { reps: 5 }, intermediate: { reps: 8 }, advanced: { reps: 10 } },
   },
   {
@@ -259,8 +219,6 @@ const strength: Exercise[] = [
     muscles: { en: "Deep core, lower back awareness", cs: "Hluboký střed těla, vnímání dolních zad" },
     cues: { en: ["Lie on your back, knees bent", "Flatten your lower back into the mat by tilting your pelvis", "Release, then repeat slowly"], cs: ["Lehněte na záda, kolena pokrčená", "Zarovnejte dolní záda do podložky sklopením pánve", "Uvolněte, pak pomalu opakujte"] },
     prop: "mat",
-    poses: ["pelvicTiltFlat", "pelvicTiltPress", "pelvicTiltFlat"],
-    loopSeconds: 6,
     levels: { beginner: { reps: 8 }, intermediate: { reps: 12 }, advanced: { reps: 16 } },
   },
   {
@@ -270,8 +228,6 @@ const strength: Exercise[] = [
     muscles: { en: "Upper back, shoulder posture", cs: "Horní záda, držení ramen" },
     cues: { en: ["Back against a wall, arms in a goalpost shape", "Slide your arms up overhead, keeping contact with the wall", "Slide back down slowly"], cs: ["Zády ke zdi, paže do tvaru brankové tyče", "Posuňte paže nahoru nad hlavu, stále v kontaktu se zdí", "Pomalu je sjeďte zpět dolů"] },
     prop: null,
-    poses: ["wallAngelsDown", "wallAngelsUp", "wallAngelsDown"],
-    loopSeconds: 6,
     levels: { beginner: { reps: 6 }, intermediate: { reps: 10 }, advanced: { reps: 14 } },
   },
   {
@@ -281,8 +237,6 @@ const strength: Exercise[] = [
     muscles: { en: "Obliques, side of the back", cs: "Boční břišní svaly, boční strana zad" },
     cues: { en: ["Stand tall, feet hip-width apart", "Reach one arm overhead and lean gently to the opposite side", "Come back to center and switch sides"], cs: ["Postavte se zpříma, chodidla na šířku boků", "Natáhněte jednu paži nad hlavu a jemně se nakloňte na opačnou stranu", "Vraťte se doprostřed a vyměňte strany"] },
     prop: null,
-    poses: ["standNeutral", "standSideBendRight", "standNeutral", "standSideBendLeft"],
-    loopSeconds: 8,
     levels: { beginner: { reps: 5 }, intermediate: { reps: 8 }, advanced: { reps: 10 } },
   },
 ];
@@ -295,8 +249,6 @@ const desk: Exercise[] = [
     muscles: { en: "Side of the neck", cs: "Boční strana krku" },
     cues: { en: ["Sit tall", "Gently tilt your ear toward your shoulder", "Hold, then switch sides — never pull with your hand"], cs: ["Seďte zpříma", "Jemně nakloňte ucho k rameni", "Vydržte, pak vyměňte strany — nikdy netahejte rukou"] },
     prop: "chair",
-    poses: ["seatedNeutral", "seatedNeckSideRight", "seatedNeutral", "seatedNeckSideLeft"],
-    loopSeconds: 8,
     levels: { beginner: { holdSec: 8 }, intermediate: { holdSec: 12 }, advanced: { holdSec: 15 } },
   },
   {
@@ -306,8 +258,6 @@ const desk: Exercise[] = [
     muscles: { en: "Deep neck flexors, posture reset", cs: "Hluboké flexory krku, reset držení hlavy" },
     cues: { en: ["Sit tall, screen at eye level", "Gently draw your chin straight back, making a 'double chin'", "Release and repeat slowly"], cs: ["Seďte zpříma, obrazovka ve výšce očí", "Jemně zasuňte bradu rovně dozadu, uděláte si 'dvojitou bradu'", "Uvolněte a pomalu opakujte"] },
     prop: "chair",
-    poses: ["seatedChinTuckOut", "seatedChinTuckIn"],
-    loopSeconds: 4,
     levels: { beginner: { reps: 6 }, intermediate: { reps: 10 }, advanced: { reps: 14 } },
   },
   {
@@ -317,8 +267,6 @@ const desk: Exercise[] = [
     muscles: { en: "Upper trapezius, tension release", cs: "Horní trapézový sval, uvolnění napětí" },
     cues: { en: ["Raise both shoulders up toward your ears", "Hold for a second", "Drop them down with a sigh of relief"], cs: ["Zvedněte obě ramena nahoru k uším", "Na vteřinu podržte", "Nechte je s úlevou klesnout dolů"] },
     prop: "chair",
-    poses: ["seatedShrugDown", "seatedShrugUp"],
-    loopSeconds: 3,
     levels: { beginner: { reps: 8 }, intermediate: { reps: 12 }, advanced: { reps: 16 } },
   },
   {
@@ -328,8 +276,6 @@ const desk: Exercise[] = [
     muscles: { en: "Shoulder mobility", cs: "Pohyblivost ramen" },
     cues: { en: ["Let your arms hang relaxed", "Roll your shoulders up, back, and down in a smooth circle", "Reverse direction halfway through"], cs: ["Nechte paže volně viset", "Kružte rameny nahoru, dozadu a dolů plynulým pohybem", "V polovině otočte směr"] },
     prop: "chair",
-    poses: ["seatedShrugDown", "seatedShoulderCircleBack", "seatedShrugUp", "seatedShoulderCircleFwd"],
-    loopSeconds: 6,
     levels: { beginner: { reps: 5 }, intermediate: { reps: 8 }, advanced: { reps: 12 } },
   },
   {
@@ -339,8 +285,6 @@ const desk: Exercise[] = [
     muscles: { en: "Chest, front shoulders — counters hunching", cs: "Hrudník, přední ramena — protiváha hrbení" },
     cues: { en: ["Clasp your hands behind your back (or just open your arms wide)", "Lift your chest and gently squeeze your shoulder blades together", "Breathe deeply, hold, release"], cs: ["Spojte ruce za zády (nebo jen rozevřete paže do široka)", "Nadzvedněte hrudník a jemně stáhněte lopatky k sobě", "Zhluboka dýchejte, vydržte, uvolněte"] },
     prop: "chair",
-    poses: ["seatedChestOpenerNeutral", "seatedChestOpenerOpen"],
-    loopSeconds: 5,
     levels: { beginner: { holdSec: 8 }, intermediate: { holdSec: 12 }, advanced: { holdSec: 15 } },
   },
   {
@@ -350,8 +294,6 @@ const desk: Exercise[] = [
     muscles: { en: "Spine mobility, obliques", cs: "Pohyblivost páteře, boční břišní svaly" },
     cues: { en: ["Sit tall, feet flat on the floor", "Gently rotate your torso toward one side, holding the chair for support", "Return to center, repeat the other way"], cs: ["Seďte zpříma, chodidla celou plochou na zemi", "Jemně rotujte trup na jednu stranu, opřete se o židli", "Vraťte se doprostřed, opakujte na druhou stranu"] },
     prop: "chair",
-    poses: ["seatedNeutral", "seatedTwistRight", "seatedNeutral", "seatedTwistLeft"],
-    loopSeconds: 8,
     levels: { beginner: { holdSec: 6 }, intermediate: { holdSec: 10 }, advanced: { holdSec: 15 } },
   },
   {
@@ -361,8 +303,6 @@ const desk: Exercise[] = [
     muscles: { en: "Forearms, wrists — eases typing strain", cs: "Předloktí, zápěstí — ulevuje od psaní na klávesnici" },
     cues: { en: ["Extend one arm forward, palm down", "Gently flex the wrist down, then up", "Switch hands"], cs: ["Natáhněte jednu paži vpřed, dlaní dolů", "Jemně ohněte zápěstí dolů, pak nahoru", "Vyměňte ruce"] },
     prop: "chair",
-    poses: ["seatedArmsOutNeutral", "seatedWristFlexDown", "seatedArmsOutNeutral", "seatedWristExtendUp"],
-    loopSeconds: 6,
     levels: { beginner: { reps: 5 }, intermediate: { reps: 8 }, advanced: { reps: 12 } },
   },
   {
@@ -372,8 +312,6 @@ const desk: Exercise[] = [
     muscles: { en: "Glutes, hips — eases sitting stiffness", cs: "Hýžďové svaly, kyčle — ulevuje od ztuhlosti ze sezení" },
     cues: { en: ["Cross one ankle over the opposite knee", "Sit up tall and lean slightly forward until you feel a stretch", "Hold, then switch sides"], cs: ["Položte kotník přes protilehlé koleno", "Seďte zpříma a mírně se předkloňte, dokud neucítíte protažení", "Vydržte, pak vyměňte strany"] },
     prop: "chair",
-    poses: ["seatedNeutral", "seatedFigure4Right", "seatedNeutral", "seatedFigure4Left"],
-    loopSeconds: 10,
     levels: { beginner: { holdSec: 10 }, intermediate: { holdSec: 15 }, advanced: { holdSec: 20 } },
   },
   {
@@ -383,8 +321,6 @@ const desk: Exercise[] = [
     muscles: { en: "Circulation in the lower legs", cs: "Prokrvení lýtek a chodidel" },
     cues: { en: ["Lift one foot slightly off the floor", "Circle your ankle slowly in both directions", "Switch feet"], cs: ["Mírně nadzvedněte jedno chodidlo nad zem", "Pomalu kružte kotníkem oběma směry", "Vyměňte nohy"] },
     prop: "chair",
-    poses: ["seatedAnkleCircleA", "seatedAnkleCircleB"],
-    loopSeconds: 4,
     levels: { beginner: { reps: 6 }, intermediate: { reps: 10 }, advanced: { reps: 14 } },
   },
   {
@@ -394,8 +330,6 @@ const desk: Exercise[] = [
     muscles: { en: "Calves, hamstrings — good excuse to stand up", cs: "Lýtka, zadní strana stehen — dobrá záminka postavit se" },
     cues: { en: ["Stand up from your desk", "Step one foot back, lean forward slightly, heel down", "Hold, then switch legs"], cs: ["Vstaňte od stolu", "Udělejte krok vzad, mírně se předkloňte, patu na zem", "Vydržte, pak vyměňte nohy"] },
     prop: null,
-    poses: ["standCalfStretchNeutral", "standCalfStretchLean"],
-    loopSeconds: 6,
     levels: { beginner: { holdSec: 10 }, intermediate: { holdSec: 15 }, advanced: { holdSec: 20 } },
   },
 ];

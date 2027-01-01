@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { api } from "./api";
-import type { Completion, DayPlan, Exercise, OrientationBase, Pose, Profile } from "./types";
+import type { Completion, DayPlan, Exercise, Profile } from "./types";
 
 interface AppState {
   profiles: Profile[];
@@ -13,8 +13,6 @@ interface AppState {
 
   exercises: Exercise[];
   exercisesById: Record<string, Exercise>;
-  poses: Record<string, Pose>;
-  orientationBase: Record<string, OrientationBase>;
 
   today: DayPlan | null;
   todayDate: string;
@@ -38,8 +36,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [profileId, setProfileIdState] = useState<string | null>(() => localStorage.getItem(PROFILE_KEY));
   const [exercises, setExercises] = useState<Exercise[]>([]);
-  const [poses, setPoses] = useState<Record<string, Pose>>({});
-  const [orientationBase, setOrientationBase] = useState<Record<string, OrientationBase>>({});
   const [today, setToday] = useState<DayPlan | null>(null);
   const [completions, setCompletions] = useState<Completion[]>([]);
   const [streak, setStreak] = useState(0);
@@ -52,10 +48,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const loadStaticContent = useCallback(async () => {
-    const [ex, poseData, plan] = await Promise.all([api.listExercises(), api.getPoses(), api.getToday()]);
+    const [ex, plan] = await Promise.all([api.listExercises(), api.getToday()]);
     setExercises(ex);
-    setPoses(poseData.poses);
-    setOrientationBase(poseData.orientationBase);
     setToday(plan);
   }, []);
 
@@ -119,8 +113,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     },
     exercises,
     exercisesById: useMemo(() => Object.fromEntries(exercises.map((e) => [e.id, e])), [exercises]),
-    poses,
-    orientationBase,
     today,
     todayDate,
     completionsToday: useMemo(() => new Set(completions.map((c) => c.exercise_id)), [completions]),

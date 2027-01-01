@@ -10,7 +10,7 @@ export function ProfilePicker({ onClose }: { onClose?: () => void }) {
   const [name, setName] = useState("");
   const [color, setColor] = useState(COLORS[0]);
   const [isChild, setIsChild] = useState(false);
-  const t = makeT("en");
+  const t = makeT("cs");
 
   return (
     <div className={onClose ? "panel-overlay" : "fullpage"} onClick={onClose}>

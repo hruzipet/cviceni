@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ExerciseViewer } from "./ExerciseViewer";
-import type { Exercise, Level, Locale, OrientationBase, Pose, Profile } from "../types";
+import type { Exercise, Level, Locale, Profile } from "../types";
 import { makeT } from "../i18n";
 
 function levelLine(ex: Exercise, level: Level, t: ReturnType<typeof makeT>): string {
@@ -13,16 +13,12 @@ function levelLine(ex: Exercise, level: Level, t: ReturnType<typeof makeT>): str
 
 export function ExercisePanel({
   exercise,
-  poses,
-  orientationBase,
   profile,
   done,
   onToggleDone,
   onClose,
 }: {
   exercise: Exercise;
-  poses: Record<string, Pose>;
-  orientationBase: Record<string, OrientationBase>;
   profile: Profile;
   done: boolean;
   onToggleDone: () => void;
@@ -36,7 +32,7 @@ export function ExercisePanel({
     <div className="panel-overlay" onClick={onClose}>
       <div className="panel" onClick={(e) => e.stopPropagation()}>
         <div className="panel-viewer">
-          <ExerciseViewer exercise={exercise} poses={poses} orientationBase={orientationBase} playing={playing} />
+          <ExerciseViewer exercise={exercise} playing={playing} />
           <button className="btn ghost play-toggle" onClick={() => setPlaying((p) => !p)}>
             {playing ? t("viewer_pause") : t("viewer_play")}
           </button>

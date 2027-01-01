@@ -1,6 +1,5 @@
 import { Router } from "express";
 import { EXERCISES, EXERCISES_BY_ID } from "../content/exercises.js";
-import { POSES, ORIENTATION_BASE } from "../content/poses.js";
 import { getDayPlan, dayOfCycleForDate, CYCLE_LENGTH } from "../content/plan.js";
 import { DESK_IDS } from "../content/exercises.js";
 
@@ -17,10 +16,6 @@ contentRouter.get("/exercises/:id", (req, res) => {
     return;
   }
   res.json(ex);
-});
-
-contentRouter.get("/poses", (_req, res) => {
-  res.json({ orientationBase: ORIENTATION_BASE, poses: POSES });
 });
 
 contentRouter.get("/plan/today", (req, res) => {

@@ -3,19 +3,23 @@ import { useApp } from "../context";
 import { makeT } from "../i18n";
 import { ExercisePanel } from "../components/ExercisePanel";
 import { ProfilePicker } from "../components/ProfilePicker";
+import { Illustration } from "../illustrations/Illustration";
 import type { Exercise, Locale } from "../types";
 
 function ExerciseRow({ ex, locale, done, onOpen }: { ex: Exercise; locale: Locale; done: boolean; onOpen: () => void }) {
   return (
     <li className={`ex-row ${done ? "done" : ""}`} onClick={onOpen}>
-      <span className="ex-check">{done ? "✓" : ""}</span>
+      <span className="ex-row-thumb">
+        <Illustration exerciseId={ex.id} playing={false} />
+      </span>
       <span className="ex-name">{ex.name[locale]}</span>
+      <span className="ex-check">{done ? "✓" : ""}</span>
     </li>
   );
 }
 
 export function TodayPage() {
-  const { profile, today, exercisesById, poses, orientationBase, completionsToday, toggleDone } = useApp();
+  const { profile, today, exercisesById, completionsToday, toggleDone } = useApp();
   const [openId, setOpenId] = useState<string | null>(null);
 
   if (!profile) return <ProfilePicker />;
@@ -59,8 +63,6 @@ export function TodayPage() {
       {openEx && (
         <ExercisePanel
           exercise={openEx}
-          poses={poses}
-          orientationBase={orientationBase}
           profile={profile}
           done={completionsToday.has(openEx.id)}
           onToggleDone={() => toggleDone(openEx.id)}

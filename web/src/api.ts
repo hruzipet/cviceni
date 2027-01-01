@@ -23,7 +23,6 @@ export const api = {
 
   listExercises: () => fetch("/api/exercises").then((r) => json<Exercise[]>(r)),
   getExercise: (id: string) => fetch(`/api/exercises/${id}`).then((r) => json<Exercise>(r)),
-  getPoses: () => fetch("/api/poses").then((r) => json<any>(r)),
   getToday: (date?: string) => fetch(`/api/plan/today${date ? `?date=${date}` : ""}`).then((r) => json<DayPlan>(r)),
   getCycle: () => fetch("/api/plan/cycle").then((r) => json<{ days: Omit<DayPlan, "deskAlwaysAvailable" | "cycleLength">[]; deskAlwaysAvailable: string[] }>(r)),
 

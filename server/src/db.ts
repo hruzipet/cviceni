@@ -14,7 +14,7 @@ db.exec(`
     name TEXT NOT NULL,
     color TEXT NOT NULL DEFAULT '#4f8cff',
     level TEXT NOT NULL DEFAULT 'beginner' CHECK (level IN ('beginner','intermediate','advanced')),
-    locale TEXT NOT NULL DEFAULT 'en' CHECK (locale IN ('en','cs')),
+    locale TEXT NOT NULL DEFAULT 'cs' CHECK (locale IN ('en','cs')),
     is_child INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   );

@@ -8,7 +8,7 @@ import type { Level, Locale } from "../types";
 export function NavBar() {
   const { profile, updateProfile } = useApp();
   const [switching, setSwitching] = useState(false);
-  const locale = (profile?.locale ?? "en") as Locale;
+  const locale = (profile?.locale ?? "cs") as Locale;
   const t = makeT(locale);
 
   return (

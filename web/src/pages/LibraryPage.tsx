@@ -3,6 +3,7 @@ import { useApp } from "../context";
 import { makeT } from "../i18n";
 import { ExercisePanel } from "../components/ExercisePanel";
 import { ProfilePicker } from "../components/ProfilePicker";
+import { Illustration } from "../illustrations/Illustration";
 import type { Category, Locale } from "../types";
 
 const CATEGORY_KEY: Record<Category, "today_taichi" | "today_strength" | "today_desk"> = {
@@ -12,7 +13,7 @@ const CATEGORY_KEY: Record<Category, "today_taichi" | "today_strength" | "today_
 };
 
 export function LibraryPage() {
-  const { profile, exercises, poses, orientationBase, completionsToday, toggleDone } = useApp();
+  const { profile, exercises, completionsToday, toggleDone } = useApp();
   const [openId, setOpenId] = useState<string | null>(null);
 
   if (!profile) return <ProfilePicker />;
@@ -29,22 +30,24 @@ export function LibraryPage() {
       {(Object.keys(byCategory) as Category[]).map((cat) => (
         <div key={cat}>
           <h3>{t(CATEGORY_KEY[cat])}</h3>
-          <ul className="ex-list">
+          <div className="poster-grid">
             {byCategory[cat].map((ex) => (
-              <li key={ex.id} className={`ex-row ${completionsToday.has(ex.id) ? "done" : ""}`} onClick={() => setOpenId(ex.id)}>
-                <span className="ex-check">{completionsToday.has(ex.id) ? "✓" : ""}</span>
-                <span className="ex-name">{ex.name[locale]}</span>
-              </li>
+              <button key={ex.id} className={`poster-card ${completionsToday.has(ex.id) ? "done" : ""}`} onClick={() => setOpenId(ex.id)}>
+                <span className="poster-thumb">
+                  <Illustration exerciseId={ex.id} playing={false} />
+                  {completionsToday.has(ex.id) && <span className="poster-check">✓</span>}
+                </span>
+                <span className="poster-title">{ex.name[locale]}</span>
+                <span className="poster-caption">{ex.muscles[locale]}</span>
+              </button>
             ))}
-          </ul>
+          </div>
         </div>
       ))}
 
       {openEx && (
         <ExercisePanel
           exercise={openEx}
-          poses={poses}
-          orientationBase={orientationBase}
           profile={profile}
           done={completionsToday.has(openEx.id)}
           onToggleDone={() => toggleDone(openEx.id)}
