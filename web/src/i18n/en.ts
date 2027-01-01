@@ -36,6 +36,12 @@ export const en = {
   viewer_reps: "{count} reps",
   viewer_hold: "Hold {sec}s",
   viewer_muscles: "What it works",
+  viewer_primary: "Main muscles",
+  viewer_secondary: "Supporting muscles",
+  viewer_front: "Front",
+  viewer_back: "Back",
+  viewer_rotate: "drag to rotate",
+  viewer_failed: "This device cannot show the 3D animation.",
   viewer_howTo: "How to do it",
   viewer_safety: "Safety note",
 

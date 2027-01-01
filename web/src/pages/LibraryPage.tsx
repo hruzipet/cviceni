@@ -3,7 +3,7 @@ import { useApp } from "../context";
 import { makeT } from "../i18n";
 import { ExercisePanel } from "../components/ExercisePanel";
 import { ProfilePicker } from "../components/ProfilePicker";
-import { Illustration } from "../illustrations/Illustration";
+import { ExercisePicture } from "../components/ExercisePicture";
 import type { Category, Locale } from "../types";
 
 const CATEGORY_KEY: Record<Category, "today_taichi" | "today_strength" | "today_desk"> = {
@@ -34,7 +34,7 @@ export function LibraryPage() {
             {byCategory[cat].map((ex) => (
               <button key={ex.id} className={`poster-card ${completionsToday.has(ex.id) ? "done" : ""}`} onClick={() => setOpenId(ex.id)}>
                 <span className="poster-thumb">
-                  <Illustration exerciseId={ex.id} playing={false} />
+                  <ExercisePicture id={ex.id} />
                   {completionsToday.has(ex.id) && <span className="poster-check">✓</span>}
                 </span>
                 <span className="poster-title">{ex.name[locale]}</span>

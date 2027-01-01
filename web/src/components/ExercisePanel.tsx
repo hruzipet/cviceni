@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ExerciseViewer } from "./ExerciseViewer";
 import type { Exercise, Level, Locale, Profile } from "../types";
 import { makeT } from "../i18n";
+import { MuscleMap } from "./MuscleMap";
 
 function levelLine(ex: Exercise, level: Level, t: ReturnType<typeof makeT>): string {
   const p = ex.levels[level];
@@ -32,7 +33,8 @@ export function ExercisePanel({
     <div className="panel-overlay" onClick={onClose}>
       <div className="panel" onClick={(e) => e.stopPropagation()}>
         <div className="panel-viewer">
-          <ExerciseViewer exercise={exercise} playing={playing} />
+          <ExerciseViewer exercise={exercise} playing={playing} failed={t("viewer_failed")} />
+          <span className="rotate-hint">↔ {t("viewer_rotate")}</span>
           <button className="btn ghost play-toggle" onClick={() => setPlaying((p) => !p)}>
             {playing ? t("viewer_pause") : t("viewer_play")}
           </button>
@@ -43,6 +45,7 @@ export function ExercisePanel({
 
           <h4>{t("viewer_muscles")}</h4>
           <p>{exercise.muscles[locale]}</p>
+          <MuscleMap id={exercise.id} locale={locale} t={t} />
 
           <h4>{t("viewer_howTo")}</h4>
           <ol>

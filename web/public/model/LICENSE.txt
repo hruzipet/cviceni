@@ -1,0 +1,2 @@
+Human body mesh, rig and morph data: MakeHuman / MPFB assets, CC0 1.0 (public domain).
+Source: https://github.com/makehumancommunity/mpfb2

@@ -3,14 +3,14 @@ import { useApp } from "../context";
 import { makeT } from "../i18n";
 import { ExercisePanel } from "../components/ExercisePanel";
 import { ProfilePicker } from "../components/ProfilePicker";
-import { Illustration } from "../illustrations/Illustration";
+import { ExercisePicture } from "../components/ExercisePicture";
 import type { Exercise, Locale } from "../types";
 
 function ExerciseRow({ ex, locale, done, onOpen }: { ex: Exercise; locale: Locale; done: boolean; onOpen: () => void }) {
   return (
     <li className={`ex-row ${done ? "done" : ""}`} onClick={onOpen}>
       <span className="ex-row-thumb">
-        <Illustration exerciseId={ex.id} playing={false} />
+        <ExercisePicture id={ex.id} />
       </span>
       <span className="ex-name">{ex.name[locale]}</span>
       <span className="ex-check">{done ? "✓" : ""}</span>

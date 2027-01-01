@@ -38,6 +38,12 @@ export const cs: Dict = {
   viewer_reps: "{count}× opakování",
   viewer_hold: "Výdrž {sec}s",
   viewer_muscles: "Co to procvičí",
+  viewer_primary: "Hlavní svaly",
+  viewer_secondary: "Pomocné svaly",
+  viewer_front: "Zepředu",
+  viewer_back: "Zezadu",
+  viewer_rotate: "tažením otočíte",
+  viewer_failed: "Toto zařízení neumí zobrazit 3D animaci.",
   viewer_howTo: "Jak na to",
   viewer_safety: "Upozornění",
 
