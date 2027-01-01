@@ -8,6 +8,7 @@ import { ExerciseViewer } from "./ExerciseViewer";
 import { MusicButton } from "./MusicButton";
 
 const REST_SECONDS = 10;
+const SET_REST_SECONDS = 30;
 
 /** Keeps the phone screen on while a workout is running. */
 function useWakeLock() {
@@ -57,7 +58,8 @@ export function WorkoutPlayer({ steps, locale, t, onClose }: { steps: Step[]; lo
       markDone(id);
       setCompleted((done) => new Set(done).add(id));
     }
-    goTo(index + 1, next?.mirrored ? 5 : REST_SECONDS);
+    const newSet = next?.exercise.id === id && !next.mirrored;
+    goTo(index + 1, next?.mirrored ? 5 : newSet ? SET_REST_SECONDS : REST_SECONDS);
   }, [current, steps, index, markDone, goTo]);
 
   useEffect(() => {
@@ -89,9 +91,9 @@ export function WorkoutPlayer({ steps, locale, t, onClose }: { steps: Step[]; lo
   }
 
   const name = current.exercise.name[locale];
-  // both sides of an exercise count as one position
-  const position = (end: number) => steps.slice(0, end).filter((s) => !s.mirrored).length;
-  const upcoming = steps.slice(index + 1).find((s) => !s.mirrored);
+  // all sides and sets of an exercise count as one position
+  const position = (end: number) => steps.slice(0, end).filter((s) => !s.mirrored && s.set === 1).length;
+  const upcoming = steps.slice(index + 1).find((s) => !s.mirrored && s.set === 1);
   const repsDone = current.reps ? Math.min(current.reps, Math.floor(elapsed / current.loop) + 1) : 0;
 
   return (
@@ -104,7 +106,10 @@ export function WorkoutPlayer({ steps, locale, t, onClose }: { steps: Step[]; lo
         </div>
         <div className="player-head">
           <span className="player-position">{t("player_of", { current: position(index + 1), total: position(steps.length) })}</span>
-          <h2>{name}</h2>
+          <h2>
+            {name}
+            {current.sets > 1 && <small>{t("player_set", { set: current.set, sets: current.sets })}</small>}
+          </h2>
           <MusicButton t={t} />
           <button className="btn ghost" onClick={onClose}>
             {t("player_quit")}
@@ -115,7 +120,7 @@ export function WorkoutPlayer({ steps, locale, t, onClose }: { steps: Step[]; lo
       <div className="player-stage">
         {resting ? (
           <div className="player-rest">
-            <p>{t(current.mirrored ? "player_switch" : "player_ready")}</p>
+            <p>{t(current.mirrored ? "player_switch" : current.set > 1 ? "player_set_rest" : "player_ready")}</p>
             <div className="player-picture">
               <ExercisePicture id={current.exercise.id} />
             </div>

@@ -16,12 +16,14 @@ export interface Step {
   reps?: number;
   hold?: number;
   duration?: number;
+  set: number;
+  sets: number;
 }
 
-export function step(exercise: Exercise, level: Level, mirrored = false): Step {
-  const { reps, holdSec: hold, durationSec } = exercise.levels[level];
+export function step(exercise: Exercise, level: Level, mirrored = false, set = 1): Step {
+  const { reps, holdSec: hold, durationSec, sets = 1 } = exercise.levels[level];
   const loop = loopSeconds(variant(MOTIONS[exercise.id], { hold }));
-  return { exercise, mirrored, loop, seconds: durationSec ?? loop * (reps ?? 1), reps, hold, duration: durationSec };
+  return { exercise, mirrored, loop, seconds: durationSec ?? loop * (reps ?? 1), reps, hold, duration: durationSec, set, sets };
 }
 
 /** How many exercises of the hard block each level does. */
@@ -37,15 +39,16 @@ export function stepsFor(ids: string[], byId: Record<string, Exercise>, level: L
   return ids.flatMap((id) => {
     const exercise = byId[id];
     if (!exercise) return [];
-    return TWO_SIDED.has(id) ? [step(exercise, level), step(exercise, level, true)] : [step(exercise, level)];
+    const sides = TWO_SIDED.has(id) ? [false, true] : [false];
+    return Array.from({ length: exercise.levels[level].sets ?? 1 }, (_, i) => sides.map((mirrored) => step(exercise, level, mirrored, i + 1))).flat();
   });
 }
 
 export const dayMinutes = (steps: Step[]) => Math.round(steps.reduce((sum, s) => sum + s.seconds + BREAK_SECONDS, 0) / 60);
 
-export function repsLine(s: Step, t: (key: "viewer_reps" | "viewer_hold" | "viewer_duration" | "side_note", vars?: Record<string, number>) => string): string {
+export function repsLine(s: Step, t: (key: "viewer_reps" | "viewer_sets" | "viewer_hold" | "viewer_duration" | "side_note", vars?: Record<string, number>) => string): string {
   const parts: string[] = [];
-  if (s.reps) parts.push(t("viewer_reps", { count: s.reps }));
+  if (s.reps) parts.push(s.sets > 1 ? t("viewer_sets", { sets: s.sets, count: s.reps }) : t("viewer_reps", { count: s.reps }));
   if (s.hold) parts.push(t("viewer_hold", { sec: s.hold }));
   if (s.duration) parts.push(t("viewer_duration", { sec: s.duration }));
   if (TWO_SIDED.has(s.exercise.id)) parts.push(t("side_note"));
@@ -61,7 +64,7 @@ export interface Wish {
   variety: number;
 }
 
-const ORDER = { taichi: 0, cardio: 1, power: 2, strength: 3, desk: 4 };
+const ORDER = { taichi: 0, cardio: 1, power: 2, strength: 3, physio: 4, desk: 5 };
 const MAX_ROUNDS = 5;
 
 /** Picks exercises for the wished body parts in turn until the time is filled; returns ids, repeated for further rounds. */

@@ -1,17 +1,11 @@
 import { useState } from "react";
 import { ExerciseViewer } from "./ExerciseViewer";
-import type { Exercise, Level, Locale, Profile } from "../types";
+import type { Exercise, Locale, Profile } from "../types";
+import { repsLine, step } from "../workout";
 import { makeT } from "../i18n";
 import { MuscleMap } from "./MuscleMap";
 
-function levelLine(ex: Exercise, level: Level, t: ReturnType<typeof makeT>): string {
-  const p = ex.levels[level];
-  const parts: string[] = [];
-  if (p.reps) parts.push(t("viewer_reps", { count: p.reps }));
-  if (p.holdSec) parts.push(t("viewer_hold", { sec: p.holdSec }));
-  if (p.durationSec) parts.push(t("viewer_duration", { sec: p.durationSec }));
-  return parts.join(" · ");
-}
+const PRO_SECTIONS = ["mistakes", "breathing", "progression", "frequency", "stop"] as const;
 
 export function ExercisePanel({
   exercise,
@@ -42,7 +36,8 @@ export function ExercisePanel({
         </div>
         <div className="panel-info">
           <h2>{exercise.name[locale]}</h2>
-          <p className="muted">{levelLine(exercise, profile.level, t)}</p>
+          <p className="muted">{repsLine(step(exercise, profile.level), t)}</p>
+          {exercise.pro?.goal && <p className="goal">{exercise.pro.goal[locale]}</p>}
 
           <h4>{t("viewer_muscles")}</h4>
           <p>{exercise.muscles[locale]}</p>
@@ -54,6 +49,16 @@ export function ExercisePanel({
               <li key={i}>{c}</li>
             ))}
           </ol>
+
+          {PRO_SECTIONS.map(
+            (key) =>
+              exercise.pro?.[key] && (
+                <div key={key} className={`pro ${key}`}>
+                  <h4>{t(`pro_${key}`)}</h4>
+                  <p>{exercise.pro[key]![locale]}</p>
+                </div>
+              ),
+          )}
 
           {exercise.safetyNote && (
             <p className="safety">

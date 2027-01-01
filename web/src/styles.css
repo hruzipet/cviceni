@@ -311,3 +311,18 @@ a { color: var(--jade); }
 .program-text p { margin: 0; color: var(--muted); }
 .program-text .program-facts { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--jade); font-weight: 700; }
 .program-text .btn { margin-top: auto; }
+
+/* --- physiotherapy --- */
+.part-neck { --part: #0f8f8f; }
+.part-hips { --part: #b0762a; }
+.part-knees { --part: #2f9a55; }
+.part-ankles { --part: #5566c9; }
+.goal { font-size: 1.05rem; background: var(--jade-soft); border-radius: 10px; padding: 10px 14px; }
+.pro h4 { margin-top: 16px; }
+.pro.stop p { background: #fdf0d9; border-radius: 10px; padding: 10px 14px; }
+.rules { background: var(--surface); border-radius: var(--radius); padding: 18px 22px; border-left: 6px solid var(--jade); max-width: 900px; }
+.rules h3 { margin: 0 0 8px; }
+.rules ul { margin: 0 0 10px; padding-left: 20px; }
+.rules li { margin-bottom: 6px; }
+.rules p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.player-head h2 small { display: block; font-family: var(--body); font-size: 0.9rem; font-weight: 400; color: var(--muted); }

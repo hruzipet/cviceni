@@ -1,8 +1,10 @@
-export type Category = "taichi" | "strength" | "power" | "cardio" | "desk";
+export type Category = "taichi" | "strength" | "power" | "cardio" | "desk" | "physio";
 export type Level = "beginner" | "intermediate" | "advanced";
 export type Locale = "en" | "cs";
 
 export interface LevelParams {
+  /** repeated rounds of the same exercise, with rest between */
+  sets?: number;
   holdSec?: number;
   reps?: number;
   durationSec?: number;
@@ -13,7 +15,18 @@ export interface LocalizedText {
   cs: string;
 }
 
+/** What a physiotherapist or trainer adds to the plain instructions. */
+export interface ProInfo {
+  goal?: LocalizedText;
+  mistakes?: LocalizedText;
+  breathing?: LocalizedText;
+  progression?: LocalizedText;
+  frequency?: LocalizedText;
+  stop?: LocalizedText;
+}
+
 export interface Exercise {
+  pro?: ProInfo;
   id: string;
   category: Category;
   name: LocalizedText;

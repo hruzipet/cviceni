@@ -1,4 +1,6 @@
 import type { Exercise } from "./types.js";
+import { PHYSIO } from "./physio.js";
+import { TIPS } from "./tips.js";
 
 const taichi: Exercise[] = [
   {
@@ -560,7 +562,7 @@ const cardio: Exercise[] = [
   },
 ];
 
-export const EXERCISES: Exercise[] = [...taichi, ...strength, ...power, ...cardio, ...desk];
+export const EXERCISES: Exercise[] = [...taichi, ...strength, ...power, ...cardio, ...desk, ...PHYSIO].map((e) => ({ pro: TIPS[e.id], ...e }));
 export const EXERCISES_BY_ID: Record<string, Exercise> = Object.fromEntries(EXERCISES.map((e) => [e.id, e]));
 export const TAICHI_IDS = taichi.map((e) => e.id);
 export const STRENGTH_IDS = strength.map((e) => e.id);

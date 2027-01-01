@@ -72,8 +72,10 @@ export interface Solved {
   position: Map<string, Vector3>;
 }
 
-const restsOnArm = (target?: Target): boolean =>
-  !!target && !Array.isArray(target) && ("mix" in target ? restsOnArm(target.mix[0]) || restsOnArm(target.mix[1]) : /^(hand|upperarm|lowerarm|clavicle)/.test(target.bone));
+const onArm = (target?: Target): boolean =>
+  !!target && !Array.isArray(target) && ("mix" in target ? onArm(target.mix[0]) || onArm(target.mix[1]) : /^(hand|upperarm|lowerarm|clavicle)/.test(target.bone));
+/** True when this arm rests on the other one, including while blending into or out of that hold. */
+const restsOnArm = (limb: Limb): boolean => (limb.mix ? restsOnArm(limb.mix[0]) || restsOnArm(limb.mix[1]) : onArm(limb.to));
 
 export class Skeleton {
   private bind = new Map<string, BoneInfo>();
@@ -166,7 +168,7 @@ export class Skeleton {
       return { upper, lower, pole };
     };
     // a hand that rests on the other arm is solved second
-    const armOrder = restsOnArm(pose.armL.to) ? (["r", "l"] as const) : (["l", "r"] as const);
+    const armOrder = restsOnArm(pose.armL) ? (["r", "l"] as const) : (["l", "r"] as const);
 
     // legs first: hands may rest on thighs or shins
     for (const side of ["l", "r"] as const) {

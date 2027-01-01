@@ -40,11 +40,12 @@ function picture(id: string, kind: PictureKind): Promise<string> {
   return result;
 }
 
-export function usePicture(id: string, kind: PictureKind = "exercise"): string | null {
+export function usePicture(id: string, kind: PictureKind = "exercise", wanted = true): string | null {
   const [src, setSrc] = useState<string | null>(null);
   useEffect(() => {
     let alive = true;
     setSrc(null);
+    if (!wanted) return;
     picture(id, kind).then(
       (url) => alive && setSrc(url),
       (error) => console.error("Exercise picture failed", error),
@@ -52,6 +53,6 @@ export function usePicture(id: string, kind: PictureKind = "exercise"): string |
     return () => {
       alive = false;
     };
-  }, [id, kind]);
+  }, [id, kind, wanted]);
   return src;
 }

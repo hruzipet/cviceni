@@ -118,7 +118,7 @@ export class Stage {
     for (const frame of motion.frames) {
       const solved = this.figure.solve(frame.pose);
       for (const [name, p] of solved.position) {
-        if (name === "Root") continue;
+        if (name === "Root" || (motion.focus === "upper" && /^(thigh|calf|foot|ball)/.test(name))) continue;
         const margin = name === "head" ? 0.17 : 0.085;
         for (const dx of [-margin, margin]) {
           for (const dz of [-margin, margin]) {
@@ -143,6 +143,12 @@ export class Stage {
     }
     if (prop === "mat") this.props.add(box(0.74, 0.012, 2.15, "#3f7fb5", 0, -0.004, 0, 0.95));
     if (prop === "sideMat") this.props.add(box(2.15, 0.012, 0.74, "#3f7fb5", 0, -0.004, 0.05, 0.95));
+    if (prop === "rail") {
+      // the back of a sturdy chair or a counter to hold on to
+      this.props.add(box(0.72, 0.05, 0.06, "#39424f", 0, 1.05, 0.44));
+      for (const x of [-0.33, 0.33]) this.props.add(box(0.04, 1.05, 0.04, "#a9b1bd", x, 0.52, 0.44, 0.35));
+    }
+    if (prop === "step") this.props.add(box(0.7, 0.2, 0.42, "#39424f", 0, 0.1, 0.36, 0.9));
     if (prop === "chair") {
       this.props.add(box(0.48, 0.05, 0.44, "#39424f", 0, 0.44, -0.09));
       this.props.add(box(0.46, 0.3, 0.04, "#39424f", 0, 0.8, -0.3));

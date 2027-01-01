@@ -6,7 +6,7 @@ import { ExercisePicture } from "../components/ExercisePicture";
 import { ProfilePicker } from "../components/ProfilePicker";
 import { WorkoutPlayer } from "../components/WorkoutPlayer";
 import { useApp } from "../context";
-import { programIds, PROGRAMS } from "../programs";
+import { programIds, PROGRAMS, type Program } from "../programs";
 import { makeT } from "../i18n";
 import type { Locale } from "../types";
 import { buildWorkout, dayMinutes, stepsFor, type Step, type Wish } from "../workout";
@@ -14,7 +14,10 @@ import { buildWorkout, dayMinutes, stepsFor, type Step, type Wish } from "../wor
 const KEY = "cviceni_wish";
 const LENGTHS = [5, 10, 20, 30];
 
-const savedWish = (): Wish => ({ parts: [], minutes: 10, noFloor: false, variety: 0, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") });
+const savedWish = (): Wish => {
+  const wish: Wish = { parts: [], minutes: 10, noFloor: false, variety: 0, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };
+  return { ...wish, parts: wish.parts.filter((p) => BODY_PARTS.includes(p)) };
+};
 
 export function BuildPage() {
   const { profile, exercises, exercisesById, completionsToday, toggleDone } = useApp();
@@ -38,11 +41,7 @@ export function BuildPage() {
   const ids = [...new Set(plan)];
   const openEx = openId ? exercisesById[openId] : null;
 
-  return (
-    <div className="page">
-      <h1>{t("training_title")}</h1>
-      <div className="programs">
-        {PROGRAMS.map((program) => {
+  const programCard = (program: Program) => {
           const programSteps = stepsFor(programIds(program, profile.level), exercisesById, profile.level);
           return (
             <article key={program.id} className="program">
@@ -54,7 +53,7 @@ export function BuildPage() {
                 <p>{t(`program_${program.id}_text`)}</p>
                 <p className="program-facts">
                   <span>{t("day_count", { count: programIds(program, profile.level).length / program.rounds[profile.level] })}</span>
-                  <span>{t("program_rounds", { rounds: program.rounds[profile.level] })}</span>
+                  {program.rounds[profile.level] > 1 && <span>{t("program_rounds", { rounds: program.rounds[profile.level] })}</span>}
                   <span>{t("day_minutes", { minutes: dayMinutes(programSteps) })}</span>
                 </p>
                 <button className="btn" disabled={programSteps.length === 0} onClick={() => setWorkout(programSteps)}>
@@ -63,9 +62,30 @@ export function BuildPage() {
               </div>
             </article>
           );
-        })}
-      </div>
+  };
+
+  return (
+    <div className="page">
+      <h1>{t("training_title")}</h1>
+      <h2>{t("group_fitness")}</h2>
+      <div className="programs">{PROGRAMS.filter((p) => !p.physio).map(programCard)}</div>
       <p className="safety">{t("training_safety")}</p>
+
+      <h2>{t("group_physio")}</h2>
+      <div className="programs">{PROGRAMS.filter((p) => p.physio).map(programCard)}</div>
+      <aside className="rules">
+        <h3>{t("rules_title")}</h3>
+        <ul>
+          <li>{t("rules_pain")}</li>
+          <li>{t("rules_warmup")}</li>
+          <li>{t("rules_doctor")}</li>
+        </ul>
+        <p>
+          {t("rules_sources")}{" "}
+          <a href="https://orthoinfo.aaos.org/en/recovery/knee-conditioning-program/" target="_blank" rel="noreferrer">AAOS Knee Conditioning Program</a>,{" "}
+          <a href="https://www.nhs.uk/conditions/back-pain/" target="_blank" rel="noreferrer">NHS Back pain</a>
+        </p>
+      </aside>
 
       <h2>{t("build_title")}</h2>
       <p className="muted">{t("build_hint")}</p>
