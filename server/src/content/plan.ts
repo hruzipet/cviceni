@@ -1,4 +1,4 @@
-import { TAICHI_IDS, STRENGTH_IDS, DESK_IDS } from "./exercises.js";
+import { TAICHI_IDS, STRENGTH_IDS, DESK_IDS, POWER_IDS, CARDIO_IDS } from "./exercises.js";
 import type { DayPlan } from "./types.js";
 
 const CYCLE_LENGTH = 30;
@@ -28,6 +28,8 @@ export function getDayPlan(dayOfCycle: number): DayPlan {
     taichi: rotatingSlice(TAICHI_IDS, day, taichi),
     strength: rotatingSlice(STRENGTH_IDS, day, strength),
     desk: rotatingSlice(DESK_IDS, day * 3, 3),
+    // cardio and strength take turns, so a shorter selection still has both
+    intense: isRecoveryDay ? [] : rotatingSlice(CARDIO_IDS, day * 2, 2).flatMap((id, i) => [id, POWER_IDS[(day * 2 + i) % POWER_IDS.length]]),
     isRecoveryDay,
   };
 }

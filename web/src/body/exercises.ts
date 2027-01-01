@@ -390,8 +390,225 @@ export const loopSeconds = (motion: Motion) => motion.frames.reduce((sum, frame)
 /** Exercises whose animation shows one side only, so it is repeated mirrored. */
 export const TWO_SIDED = new Set(["side_plank", "desk_figure_4", "desk_calf_stretch", "desk_ankle_circles", "desk_wrist_stretch"]);
 
+// ---------------------------------------------------------------- push-ups
+/** Body line for a push-up on the toes: `rise` is the slope from ankles to shoulders. */
+const onToes = (y: number, rise: number, change: Partial<Pose> = {}): Pose =>
+  of(prone, {
+    pelvis: [0, y, 0],
+    up: [0, rise, Math.sqrt(1 - rise * rise)],
+    neck: [-14, 0, 0],
+    head: [-8, 0, 0],
+    ...legs({ u: [0.04, -rise, -Math.sqrt(1 - rise * rise)], f: [0.01, -rise, -Math.sqrt(1 - rise * rise)], end: [0, -1, 0.2], toes: [0, 0, 1] }),
+    ...change,
+  });
+const palms = (x: number, z: number, pole: V3 = [0.7, 0.2, -1]) =>
+  arms({ to: [x, 0.04, z], pole, face: [0, -1, 0], end: [x < 0.1 ? -0.5 : 0, 0, 1], curl: 0.02 });
+
+const pushUp = (x: number, pole?: V3): Frame[] => [
+  f(onToes(0.42, 0.295, palms(x, 0.45, pole)), 0.9, 0.25, 0.4),
+  f(onToes(0.238, 0.095, palms(x, 0.45, pole)), 1.1, 0.25, 1),
+];
+
+const onKnees = (y: number, rise: number): Pose =>
+  of(prone, {
+    pelvis: [0, y, 0],
+    up: [0, rise, Math.sqrt(1 - rise * rise)],
+    neck: [-14, 0, 0],
+    head: [-8, 0, 0],
+    ...palms(0.24, 0.44),
+    ...legs({ u: [0.04, -rise, -Math.sqrt(1 - rise * rise)], f: [0, 0.55, -0.84], end: [0, 0.4, -1], face: [0, 0, -1] }),
+  });
+
+const pike = (y: number, up: V3, neckBend: number): Pose =>
+  of(prone, {
+    pelvis: [0, y, 0],
+    up,
+    neck: [neckBend, 0, 0],
+    head: [0, 0, 0],
+    ...palms(0.24, 0.58, [1, 0.2, -0.3]),
+    ...legs({ u: [0.04, -0.76, -0.65], f: [0.01, -0.74, -0.67], end: [0, -1, 0.3], toes: [0, 0, 1] }),
+  });
+
+const highPlank = onToes(0.42, 0.295, palms(0.22, 0.45));
+const tapLeft = of(highPlank, {
+  armR: { to: { bone: "upperarm_l", at: 0.05, off: [-0.02, -0.03, 0.09] }, pole: [-1, -0.4, -0.2], face: [0, 0, -1], end: [1, 0.3, 0] },
+});
+
+// ---------------------------------------------------------------- abs and back
+const behindHead: Limb = { to: { bone: "head", at: 0.45, off: [0.085, -0.03, -0.03] }, pole: [1, 0.15, 0.1], face: [-1, 0, 0], end: [-0.5, 0, -1], curl: 0.35 };
+const crunchRest = of(supine, { ...arms(behindHead), neck: [4, 0, 0] });
+const crunchUp = of(crunchRest, { spine: [40, 0, 0], neck: [10, 0, 0] });
+
+const bikeLeft = of(supine, {
+  spine: [32, 0, 30],
+  neck: [10, 0, 6],
+  ...arms(behindHead),
+  legR: { u: [-0.06, 0.72, -0.69], f: [-0.02, 0.05, 1] },
+  legL: { u: [0.06, 0.34, 0.94], f: [0.02, 0.28, 0.96] },
+});
+
+const straight = (up: number): Limb => ({
+  u: [0.04, up, Math.sqrt(1 - up * up)],
+  f: [0.01, up, Math.sqrt(1 - up * up)],
+  end: [0, Math.sqrt(1 - up * up), -up + 0.4],
+  face: [0, -up, -1],
+});
+const legsDown = of(supine, legs(straight(0.12)));
+const legsUp = of(supine, legs(straight(0.985)));
+
+const vSit: Pose = of(stand, {
+  pelvis: [0, 0.13, 0],
+  up: [0, 0.8, -0.6],
+  front: [0, 0.6, 0.8],
+  neck: [6, 0, 0],
+  ...legs({ u: [0.1, 0.55, 0.83], f: [0.02, -0.66, 0.75], end: [0, 0.2, 1], face: [0, 1, -0.2] }),
+  armL: { to: [0.05, 0.42, 0.25], pole: [1, -0.4, -0.2], face: [-1, 0, 0], end: [0, -0.2, 1], curl: 0.5 },
+  armR: { to: [-0.05, 0.42, 0.25], pole: [-1, -0.4, -0.2], face: [1, 0, 0], end: [0, -0.2, 1], curl: 0.5 },
+});
+const twistSide = of(vSit, {
+  spine: [0, 0, 48],
+  head: [0, 0, 14],
+  armL: { to: [0.4, 0.2, -0.02], pole: [1, 0, -0.6], face: [-1, 0, 0], end: [0.3, -0.5, 1], curl: 0.5 },
+  armR: { to: [0.32, 0.21, 0.07], pole: [-0.3, -0.2, 1], face: [1, 0, 0], end: [0.5, -0.5, 0.7], curl: 0.5 },
+});
+
+const flutter = of(supine, { spine: [14, 0, 0], neck: [8, 0, 0], legL: straight(0.46), legR: straight(0.1) });
+
+const proneArm = (x: number, y: number, z: number): Limb => ({ to: [x, y, z], pole: [1, 0, 0], face: [0, -1, 0], end: [0, 0, 1], curl: 0.05 });
+const highLeg: Limb = { u: [0.07, 0.24, -1], f: [0.03, 0.27, -1], end: [0, 0, -1], face: [0, -1, 0] };
+const lowLeg: Limb = { u: [0.07, 0.03, -1], f: [0.03, 0.03, -1], end: [0, -0.2, -1], face: [0, -1, 0] };
+const swim = of(prone, {
+  up: [0, 0.1, 1],
+  spine: [-22, 0, 0],
+  neck: [-12, 0, 0],
+  armL: proneArm(0.2, 0.44, 0.93),
+  armR: flipLimb(proneArm(0.2, 0.16, 0.97)),
+  legL: lowLeg,
+  legR: flipLimb(highLeg),
+});
+
+const angel = (x: number, z: number, pole: V3): Pose =>
+  of(prone, {
+    up: [0, 0.1, 1],
+    spine: [-22, 0, 0],
+    neck: [-10, 0, 0],
+    ...arms({ to: [x, 0.3, z], pole, face: [0, -1, 0], end: [x > 0.5 ? 1 : 0, 0, z < 0.2 ? -1 : 1], curl: 0.05 }),
+  });
+
+// ---------------------------------------------------------------- burning fat
+const feet = (x: number, y = 0.072, z = 0): Limb => ({ to: [x, y, z], pole: [x * 0.6, 0, 1], end: [x * 0.4, y > 0.1 ? -0.8 : -0.45, 0.9], face: [0, 1, 0] });
+const armsUp = arms({ u: [0.5, 0.86, 0], f: [-0.38, 0.92, 0], face: [-1, 0, 0] });
+const armsLow = arms({ u: [0.22, -1, 0], f: [0.14, -1, 0.06], face: [-1, 0, 0] });
+
+const jackShut = of(stand, { ...armsLow, legL: feet(0.1), legR: feet(-0.1) });
+const jackAir = of(stand, { pelvis: [0, 1.0, 0], ...arms({ u: [1, 0.05, 0], f: [1, 0.15, 0], face: [0, -1, 0] }), legL: feet(0.26, 0.15), legR: feet(-0.26, 0.15) });
+const jackOpen = of(stand, { pelvis: [0, 0.89, 0], ...armsUp, legL: feet(0.42), legR: feet(-0.42) });
+
+const pump = (z: number, y: number, bend: V3): Limb => ({ u: [0.14, y, z], f: bend, face: [-1, 0, 0], curl: 0.6 });
+const runArms = { armL: pump(-0.55, -0.85, [0.02, -0.2, 1]), armR: flipLimb(pump(0.7, -0.7, [-0.15, 0.75, 0.65])) };
+const kneeUp = of(stand, {
+  pelvis: [0, 0.975, 0],
+  ...runArms,
+  legL: { u: [0.07, -0.05, 1], f: [0.01, -1, 0.05], end: [0.05, -0.85, 0.5] },
+  legR: feet(-0.11, 0.1),
+});
+const heelUp = of(stand, {
+  pelvis: [0, 0.975, 0],
+  ...runArms,
+  legL: { u: [0.05, -1, 0.06], f: [0.02, 0.5, -0.87], end: [0, -0.4, -1], face: [0, -1, 0] },
+  legR: feet(-0.11, 0.1),
+});
+const landing = of(stand, { pelvis: [0, 0.93, 0], ...runArms, legL: feet(0.11, 0.09), legR: feet(-0.11, 0.09) });
+/** alternating steps in place, with a small bounce between them */
+const running = (step: Pose): Frame[] => [
+  f(step, 0.24, 0, 1),
+  f(landing, 0.2, 0, 0.7),
+  f(mirror(step), 0.24, 0, 1),
+  f(mirror(landing), 0.2, 0, 0.7),
+];
+
+const reach = arms({ to: [0.19, 1.02, 0.52], pole: [1, -0.6, 0], face: [0, -1, 0], end: [0, 0, 1], curl: 0.05 });
+const squatLow = of(stand, { pelvis: [0, 0.55, -0.2], up: [0, 0.82, 0.57], head: [-18, 0, 0], ...reach, legL: plantedFoot(0.22, 0, 0.35), legR: plantedFoot(-0.22, 0, 0.35) });
+const squatTop = of(stand, { ...armsLow, legL: plantedFoot(0.22, 0, 0.35), legR: plantedFoot(-0.22, 0, 0.35) });
+const airborne = of(stand, { pelvis: [0, 1.22, 0], ...armsUp, legL: feet(0.16, 0.37), legR: feet(-0.16, 0.37) });
+
+const lungeLeft = of(stand, {
+  pelvis: [0, 0.6, -0.04],
+  ...arms({ to: { bone: "pelvis", at: 0.9, off: [0.17, 0, 0.02] }, pole: [1, 0, -0.4], face: [-1, 0, 0], end: [-0.3, -1, 0.5] }),
+  legL: plantedFoot(0.14, 0.44, 0.04),
+  legR: { to: [-0.13, 0.17, -0.55], pole: [0, -0.35, 1], end: [0, -1, 0.65], toes: [0, 0, 1] },
+});
+const lungeStand = of(stand, { ...arms({ to: { bone: "pelvis", at: 0.9, off: [0.17, 0, 0.02] }, pole: [1, 0, -0.4], face: [-1, 0, 0], end: [-0.3, -1, 0.5] }) });
+
+const climbLeft = of(highPlank, { legL: { u: [0.04, -0.36, 0.93], f: [0.01, -0.4, -0.92], end: [0, -0.9, 0.3], toes: [0, 0, 1] } });
+
+const crouch = of(stand, {
+  pelvis: [0, 0.42, -0.24],
+  up: [0, 0.4, 0.92],
+  neck: [-18, 0, 0],
+  head: [-12, 0, 0],
+  ...palms(0.22, 0.28, [0.6, 0.1, -1]),
+  legL: plantedFoot(0.15, -0.08, 0.4),
+  legR: plantedFoot(-0.15, -0.08, 0.4),
+});
+const burpeePlank = of(onToes(0.42, 0.295, palms(0.22, 0.28)), { pelvis: [0, 0.42, -0.17] });
+
+const guard = arms({ to: [0.1, 1.46, 0.22], pole: [0.5, -1, 0], face: [-1, 0, 0], end: [-0.2, 1, 0.2], curl: 1 });
+const boxStance: Pose = of(stand, { pelvis: [0, 0.89, 0], ...guard, legL: plantedFoot(0.27, 0.06, 0.4), legR: plantedFoot(-0.27, -0.06, 0.4) });
+const jabLeft = of(boxStance, {
+  spine: [6, 0, -26],
+  armL: { to: [0.03, 1.43, 0.68], pole: [1, -0.4, 0], face: [0, -1, 0], end: [0, 0, 1], curl: 1 },
+});
+
+const skate = of(stand, {
+  pelvis: [0.3, 0.78, -0.08],
+  up: [-0.1, 0.85, 0.52],
+  head: [-16, 0, 0],
+  legL: { to: [0.36, 0.072, 0], pole: [0.2, 0, 1], end: [0.1, -0.45, 0.9], face: [0, 1, 0] },
+  legR: { to: [0.04, 0.26, -0.44], pole: [-0.2, -0.3, 1], end: [0.4, -1, 0.3] },
+  armL: { to: [0.52, 0.9, -0.2], pole: [0, 0, -1], face: [-1, 0, 0], curl: 0.4 },
+  armR: { to: [0.14, 1.02, 0.46], pole: [-1, -0.5, 0], face: [1, 0, 0], curl: 0.4 },
+});
+const skateAir = of(stand, { pelvis: [0, 0.97, 0], up: [0, 0.94, 0.34], ...runArms, legL: feet(0.2, 0.2), legR: feet(-0.2, 0.2) });
+
+const INTENSE: Record<string, Motion> = {
+  pushup: { frames: pushUp(0.24), view: [68, 16], prop: "mat", primary: ["chest", "triceps"], secondary: ["shoulders", "abs"], peak: 0 },
+  knee_pushup: { frames: [f(onKnees(0.29, 0.54), 0.9, 0.25, 0.4), f(onKnees(0.172, 0.25), 1.1, 0.25, 1)], view: [68, 16], prop: "mat", primary: ["chest", "triceps"], secondary: ["shoulders", "abs"], peak: 0 },
+  wide_pushup: { frames: pushUp(0.44, [1, 0.3, -0.3]), view: [40, 24], prop: "mat", primary: ["chest"], secondary: ["shoulders", "triceps", "abs"], peak: 0 },
+  diamond_pushup: { frames: pushUp(0.055, [0.6, 0.2, -1]), view: [44, 22], prop: "mat", primary: ["triceps", "chest"], secondary: ["shoulders", "abs"], peak: 0 },
+  pike_pushup: { frames: [f(pike(0.82, [0, -0.62, 0.78], 20), 1, 0.2, 0.4), f(pike(0.76, [0, -0.86, 0.51], 8), 1.2, 0.2, 1)], view: [76, 10], prop: "mat", primary: ["shoulders", "triceps"], secondary: ["traps", "upperBack", "abs"], peak: 0 },
+  shoulder_tap: { frames: sides(highPlank, tapLeft, 0.6, 0.35), view: [36, 22], prop: "mat", primary: ["abs", "obliques"], secondary: ["shoulders", "triceps", "glutes"], peak: 1 },
+
+  crunch: { frames: pair(crunchRest, crunchUp, 0.9, 0.5), view: [78, 20], prop: "mat", primary: ["abs"], secondary: ["obliques"], peak: 1 },
+  bicycle_crunch: { frames: [f(bikeLeft, 0.9, 0.25), f(mirror(bikeLeft), 0.9, 0.25)], view: [55, 30], prop: "mat", primary: ["abs", "obliques"], secondary: ["hipFlexors", "quads"], peak: 0 },
+  leg_raise: { frames: [f(legsDown, 1.6, 0.2, 1), f(legsUp, 1.4, 0.3, 0.6)], view: [78, 14], prop: "mat", primary: ["abs", "hipFlexors"], secondary: ["quads"], peak: 0 },
+  russian_twist: { frames: [f(twistSide, 0.8, 0.2), f(mirror(twistSide), 0.8, 0.2)], view: [20, 24], prop: "mat", primary: ["obliques", "abs"], secondary: ["hipFlexors"], peak: 0 },
+  flutter_kicks: { frames: [f(flutter, 0.45, 0, 1), f(mirror(flutter), 0.45, 0, 1)], view: [74, 16], prop: "mat", primary: ["abs", "hipFlexors"], secondary: ["quads"], peak: 0 },
+
+  swimmer: { frames: [f(swim, 0.55, 0.1), f(mirror(swim), 0.55, 0.1)], view: [58, 28], prop: "mat", primary: ["lowerBack", "upperBack", "glutes"], secondary: ["shoulders", "hamstrings"], peak: 0 },
+  reverse_angel: {
+    frames: [f(angel(0.24, 0.93, [1, 0, 0]), 1.2, 0.2), f(angel(0.72, 0.42, [0, 0.3, -1]), 1.2, 0), f(angel(0.3, -0.1, [1, 0.5, 0]), 1.2, 0.4), f(angel(0.72, 0.42, [0, 0.3, -1]), 1.2, 0)],
+    view: [36, 46], prop: "mat", primary: ["upperBack", "shoulders", "traps"], secondary: ["lowerBack"], peak: 1,
+  },
+
+  jumping_jack: { frames: [f(jackShut, 0.22, 0, 0.6), f(jackAir, 0.2, 0, 1), f(jackOpen, 0.22, 0, 1), f(jackAir, 0.2, 0, 1)], view: [16, 6], primary: ["shoulders", "calves"], secondary: ["quads", "glutes"], peak: 2 },
+  high_knees: { frames: running(kneeUp), view: [52, 8], primary: ["quads", "hipFlexors", "calves"], secondary: ["abs"], peak: 0 },
+  butt_kicks: { frames: running(heelUp), view: [76, 8], primary: ["hamstrings", "calves"], secondary: ["glutes"], peak: 0 },
+  squat: { frames: [f(squatTop, 1, 0.2, 0.3), f(squatLow, 1.1, 0.4, 1)], view: [58, 8], primary: ["quads", "glutes"], secondary: ["lowerBack", "abs"], peak: 1 },
+  jump_squat: { frames: [f(squatLow, 0.55, 0.15, 1), f(airborne, 0.35, 0.05, 1), f(squatTop, 0.35, 0, 0.6)], view: [50, 6], primary: ["quads", "glutes", "calves"], secondary: ["hamstrings", "abs"], peak: 1 },
+  lunge: { frames: sides(lungeStand, lungeLeft, 1, 0.4), view: [66, 10], primary: ["quads", "glutes"], secondary: ["hamstrings", "calves"], peak: 1 },
+  mountain_climber: { frames: [f(climbLeft, 0.32, 0, 1), f(mirror(climbLeft), 0.32, 0, 1)], view: [70, 18], prop: "mat", primary: ["abs", "hipFlexors"], secondary: ["shoulders", "quads"], peak: 0 },
+  burpee: {
+    frames: [f(stand, 0.5, 0.15, 0.5), f(crouch, 0.45, 0.05), f(burpeePlank, 0.35, 0.25), f(crouch, 0.35, 0.05), f(airborne, 0.4, 0.05)],
+    view: [66, 8], prop: "mat", primary: ["quads", "chest", "abs", "shoulders"], secondary: ["glutes", "triceps"], peak: 2,
+  },
+  boxing: { frames: [f(boxStance, 0.18, 0.05, 0.7), f(jabLeft, 0.18, 0.08), f(boxStance, 0.18, 0.05, 0.7), f(mirror(jabLeft), 0.18, 0.08)], view: [46, 8], primary: ["shoulders", "obliques"], secondary: ["triceps", "abs", "forearms"], peak: 1 },
+  skater: { frames: [f(skate, 0.4, 0.2, 1), f(skateAir, 0.25, 0, 0.8), f(mirror(skate), 0.25, 0.2, 1), f(skateAir, 0.4, 0, 0.8)], view: [14, 10], primary: ["glutes", "quads"], secondary: ["calves", "abs"], peak: 0 },
+};
+
 // ----------------------------------------------------------------
 export const MOTIONS: Record<string, Motion> = {
+  ...INTENSE,
   taichi_hold_heavens: { frames: pair(bellyHands, heavens, 2.4, 1.2), view: [22, 6], primary: ["shoulders", "upperBack"], secondary: ["triceps", "abs", "calves"], peak: 1 },
   taichi_archer: { frames: sides(archerRest, archerLeft, 2, 1), view: [10, 8], primary: ["shoulders", "upperBack", "quads"], secondary: ["glutes", "forearms"], peak: 1 },
   taichi_separate_heaven_earth: { frames: sides(centred, splitLeft, 2, 0.9), view: [18, 6], primary: ["shoulders", "obliques"], secondary: ["triceps", "upperBack"], peak: 1 },

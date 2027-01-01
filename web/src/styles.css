@@ -300,3 +300,14 @@ a { color: var(--jade); }
   .panel-viewer { height: 55vh; }
   .panel-info { overflow: visible; }
 }
+
+/* --- ready-made trainings --- */
+.programs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px; margin: 16px 0; }
+.program { display: flex; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+.program-picture { position: relative; width: 40%; flex-shrink: 0; background: var(--studio); min-height: 240px; }
+.program-picture .picture { position: absolute; inset: 0; }
+.program-text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px; }
+.program-text h3 { margin: 0; font-size: 1.4rem; }
+.program-text p { margin: 0; color: var(--muted); }
+.program-text .program-facts { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--jade); font-weight: 700; }
+.program-text .btn { margin-top: auto; }

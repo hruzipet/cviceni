@@ -9,11 +9,12 @@ import { useApp } from "../context";
 import { makeT } from "../i18n";
 import type { Locale } from "../types";
 import { useMedia } from "../useMedia";
-import { dayMinutes, daySteps, type Step } from "../workout";
+import { dayIntense, dayMinutes, daySteps, type Step } from "../workout";
 
 const SECTIONS = [
   ["taichi", "today_taichi"],
   ["strength", "today_strength"],
+  ["intense", "today_intense"],
   ["desk", "today_desk"],
 ] as const;
 
@@ -91,10 +92,11 @@ export function DayPage() {
       </header>
 
       {SECTIONS.map(([key, title]) => (
+        (key !== "intense" || !day.isRecoveryDay) && (
         <section key={key}>
           <h2>{t(title)}</h2>
           <div className="card-grid">
-            {day[key].map((id) => {
+            {(key === "intense" ? dayIntense(day, profile.level) : day[key]).map((id) => {
               const ex = exercisesById[id];
               if (!ex) return null;
               return (
@@ -112,6 +114,7 @@ export function DayPage() {
             })}
           </div>
         </section>
+        )
       ))}
 
       {openEx && (

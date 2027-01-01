@@ -9,6 +9,7 @@ function levelLine(ex: Exercise, level: Level, t: ReturnType<typeof makeT>): str
   const parts: string[] = [];
   if (p.reps) parts.push(t("viewer_reps", { count: p.reps }));
   if (p.holdSec) parts.push(t("viewer_hold", { sec: p.holdSec }));
+  if (p.durationSec) parts.push(t("viewer_duration", { sec: p.durationSec }));
   return parts.join(" · ");
 }
 

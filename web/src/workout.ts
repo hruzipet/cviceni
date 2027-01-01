@@ -1,6 +1,7 @@
 /** How long each exercise of a day takes at a given level. */
 import { loopSeconds, MOTIONS, TWO_SIDED, variant } from "./body/exercises";
 import { bodyParts, BODY_PARTS, type BodyPart } from "./bodyParts";
+import { forLevel } from "./programs";
 import type { CycleDay, Exercise, Level } from "./types";
 
 const BREAK_SECONDS = 10;
@@ -14,17 +15,23 @@ export interface Step {
   seconds: number;
   reps?: number;
   hold?: number;
+  duration?: number;
 }
 
 export function step(exercise: Exercise, level: Level, mirrored = false): Step {
-  const { reps, holdSec: hold } = exercise.levels[level];
+  const { reps, holdSec: hold, durationSec } = exercise.levels[level];
   const loop = loopSeconds(variant(MOTIONS[exercise.id], { hold }));
-  return { exercise, mirrored, loop, seconds: loop * (reps ?? 1), reps, hold };
+  return { exercise, mirrored, loop, seconds: durationSec ?? loop * (reps ?? 1), reps, hold, duration: durationSec };
 }
 
-export const dayIds = (day: CycleDay) => [...day.taichi, ...day.strength, ...day.desk];
+/** How many exercises of the hard block each level does. */
+const INTENSE: Record<Level, number> = { beginner: 2, intermediate: 3, advanced: 4 };
 
-export const daySteps = (day: CycleDay, byId: Record<string, Exercise>, level: Level) => stepsFor(dayIds(day), byId, level);
+export const dayIntense = (day: CycleDay, level: Level) => forLevel(day.intense.slice(0, INTENSE[level]), level);
+
+export const dayIds = (day: CycleDay, level: Level) => [...new Set([...day.taichi, ...day.strength, ...dayIntense(day, level), ...day.desk])];
+
+export const daySteps = (day: CycleDay, byId: Record<string, Exercise>, level: Level) => stepsFor(dayIds(day, level), byId, level);
 
 export function stepsFor(ids: string[], byId: Record<string, Exercise>, level: Level): Step[] {
   return ids.flatMap((id) => {
@@ -36,10 +43,11 @@ export function stepsFor(ids: string[], byId: Record<string, Exercise>, level: L
 
 export const dayMinutes = (steps: Step[]) => Math.round(steps.reduce((sum, s) => sum + s.seconds + BREAK_SECONDS, 0) / 60);
 
-export function repsLine(s: Step, t: (key: "viewer_reps" | "viewer_hold" | "side_note", vars?: Record<string, number>) => string): string {
+export function repsLine(s: Step, t: (key: "viewer_reps" | "viewer_hold" | "viewer_duration" | "side_note", vars?: Record<string, number>) => string): string {
   const parts: string[] = [];
   if (s.reps) parts.push(t("viewer_reps", { count: s.reps }));
   if (s.hold) parts.push(t("viewer_hold", { sec: s.hold }));
+  if (s.duration) parts.push(t("viewer_duration", { sec: s.duration }));
   if (TWO_SIDED.has(s.exercise.id)) parts.push(t("side_note"));
   return parts.join(" · ");
 }
@@ -53,7 +61,7 @@ export interface Wish {
   variety: number;
 }
 
-const ORDER = { taichi: 0, strength: 1, desk: 2 };
+const ORDER = { taichi: 0, cardio: 1, power: 2, strength: 3, desk: 4 };
 const MAX_ROUNDS = 5;
 
 /** Picks exercises for the wished body parts in turn until the time is filled; returns ids, repeated for further rounds. */
@@ -75,7 +83,7 @@ export function buildWorkout(exercises: Exercise[], level: Level, wish: Wish): s
       if (id && !chosen.includes(id) && !long(chosen)) chosen.push(id);
     }
   }
-  // warm up with tai chi, then strength, then stretches
+  // warm up first, hard work in the middle, stretches last
   chosen.sort((a, b) => ORDER[byId[a].category] - ORDER[byId[b].category]);
 
   const plan = [...chosen];

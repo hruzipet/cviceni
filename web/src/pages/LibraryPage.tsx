@@ -9,9 +9,11 @@ import { makeT } from "../i18n";
 import type { Category, Exercise, Locale } from "../types";
 import { dayMinutes, stepsFor, type Step } from "../workout";
 
-const CATEGORIES: [Category, "today_taichi" | "today_strength" | "today_desk"][] = [
+const CATEGORIES: [Category, "today_taichi" | "today_strength" | "library_power" | "library_cardio" | "today_desk"][] = [
   ["taichi", "today_taichi"],
   ["strength", "today_strength"],
+  ["power", "library_power"],
+  ["cardio", "library_cardio"],
   ["desk", "today_desk"],
 ];
 

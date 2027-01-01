@@ -44,7 +44,7 @@ export function PlanPage() {
           </h3>
           <div className="day-grid">
             {week.map((day) => {
-              const ids = dayIds(day);
+              const ids = dayIds(day, profile.level);
               const isToday = day.dayOfCycle === today.dayOfCycle;
               const date = dateOf(todayDate, day.dayOfCycle - today.dayOfCycle);
               const done = day.dayOfCycle > today.dayOfCycle ? 0 : ids.filter((id) => history.has(`${date} ${id}`)).length;

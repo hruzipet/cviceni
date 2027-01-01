@@ -1,4 +1,4 @@
-export type Category = "taichi" | "strength" | "desk";
+export type Category = "taichi" | "strength" | "power" | "cardio" | "desk";
 export type Level = "beginner" | "intermediate" | "advanced";
 export type Locale = "en" | "cs";
 
@@ -29,6 +29,8 @@ export interface DayPlan {
   taichi: string[];
   strength: string[];
   desk: string[];
+  /** hard block on top; the level decides how much of it is done */
+  intense: string[];
   isRecoveryDay: boolean;
   cycleLength: number;
 }

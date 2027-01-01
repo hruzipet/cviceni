@@ -6,6 +6,7 @@ import { ExercisePicture } from "../components/ExercisePicture";
 import { ProfilePicker } from "../components/ProfilePicker";
 import { WorkoutPlayer } from "../components/WorkoutPlayer";
 import { useApp } from "../context";
+import { programIds, PROGRAMS } from "../programs";
 import { makeT } from "../i18n";
 import type { Locale } from "../types";
 import { buildWorkout, dayMinutes, stepsFor, type Step, type Wish } from "../workout";
@@ -39,7 +40,34 @@ export function BuildPage() {
 
   return (
     <div className="page">
-      <h1>{t("build_title")}</h1>
+      <h1>{t("training_title")}</h1>
+      <div className="programs">
+        {PROGRAMS.map((program) => {
+          const programSteps = stepsFor(programIds(program, profile.level), exercisesById, profile.level);
+          return (
+            <article key={program.id} className="program">
+              <span className="program-picture">
+                <ExercisePicture id={program.cover} kind="card" />
+              </span>
+              <div className="program-text">
+                <h3>{t(`program_${program.id}`)}</h3>
+                <p>{t(`program_${program.id}_text`)}</p>
+                <p className="program-facts">
+                  <span>{t("day_count", { count: programIds(program, profile.level).length / program.rounds[profile.level] })}</span>
+                  <span>{t("program_rounds", { rounds: program.rounds[profile.level] })}</span>
+                  <span>{t("day_minutes", { minutes: dayMinutes(programSteps) })}</span>
+                </p>
+                <button className="btn" disabled={programSteps.length === 0} onClick={() => setWorkout(programSteps)}>
+                  ▶ {t("day_start")}
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <p className="safety">{t("training_safety")}</p>
+
+      <h2>{t("build_title")}</h2>
       <p className="muted">{t("build_hint")}</p>
 
       <div className="parts">
